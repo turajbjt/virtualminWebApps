@@ -176,6 +176,7 @@ EOF
 
     my $has_podman = VirtualminWebApps::Common::has_command('podman');
     my $runtime = $has_podman ? "podman" : "docker";
+    my $run_user = $has_podman ? $user : "root";
 
     my $exec_start = "/usr/bin/$runtime run --rm --name $service_name " .
                      "-p 127.0.0.1:$port:8000 " .
@@ -194,13 +195,18 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$run_user
+Group=$group
 WorkingDirectory=$app_dir
 ExecStart=$exec_start
 ExecStop=/usr/bin/$runtime stop -t 15 $service_name
 Restart=always
 RestartSec=10s
 LimitNOFILE=65536
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

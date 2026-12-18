@@ -131,18 +131,24 @@ sub script_ghost_install
 
     my $has_podman = VirtualminWebApps::Common::has_command('podman');
     my $runtime = $has_podman ? "podman" : "docker";
+    my $run_user = $has_podman ? $user : "root";
 
     my $proto = $d->{'ssl'} ? 'https' : 'http';
     my $full_url = "$proto://$dom/";
 
+    my $env_file = "$data_dir/ghost.env";
+    my $env_body = "url=$full_url\n" .
+                   "database__client=mysql\n" .
+                   "database__connection__host=$dbhost\n" .
+                   "database__connection__user=$dbuser\n" .
+                   "database__connection__password=$dbpass\n" .
+                   "database__connection__database=$dbname\n";
+    VirtualminWebApps::Common::write_file_contents($env_file, $env_body, 0600);
+    VirtualminWebApps::Common::set_ownership_recursive($env_file, $user, $group);
+
     my $exec_start = "/usr/bin/$runtime run --rm --name $service_name " .
                      "-p 127.0.0.1:$port:2368 " .
-                     "-e url=" . quotemeta($full_url) . " " .
-                     "-e database__client=mysql " .
-                     "-e database__connection__host=" . quotemeta($dbhost) . " " .
-                     "-e database__connection__user=" . quotemeta($dbuser) . " " .
-                     "-e database__connection__password=" . quotemeta($dbpass) . " " .
-                     "-e database__connection__database=" . quotemeta($dbname) . " " .
+                     "--env-file $env_file " .
                      "-v $data_dir:/var/lib/ghost/content:Z " .
                      "docker.io/ghost:$ver";
 
@@ -154,12 +160,17 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$run_user
+Group=$group
 WorkingDirectory=$data_dir
 ExecStart=$exec_start
 Restart=always
 RestartSec=5s
 LimitNOFILE=65535
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

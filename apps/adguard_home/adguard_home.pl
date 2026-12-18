@@ -190,7 +190,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$user
+Group=$group
 WorkingDirectory=$install_dir
 ExecStart=$bin_path -c $yaml_path -w $install_dir
 Restart=always
@@ -198,6 +199,11 @@ RestartSec=5s
 LimitNOFILE=65535
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

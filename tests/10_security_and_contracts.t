@@ -21,7 +21,7 @@ for my $lib (sort glob("$lib_dir/*.pl")) {
 my @app_dirs  = sort glob("$apps_dir/*");
 my @svc_files = sort glob("$apps_dir/*/*.service");
 
-plan tests => (scalar(@app_dirs) * 4) + (scalar(@svc_files) * 2);
+plan tests => (scalar(@app_dirs) * 4) + (scalar(@svc_files) * 3);
 
 for my $app_dir (@app_dirs) {
     my $name = basename($app_dir);
@@ -66,4 +66,7 @@ for my $svc (@svc_files) {
 
     my $has_embedded_secret = ($sc =~ /(?:PASSWORD|SECRET|MASTER_KEY|APP_KEY|AUTH_SECRET|ROOT_PASS|SERVER_PASS|SUPER_PASS)=/i) ? 1 : 0;
     ok(!$has_embedded_secret, "[" . basename($svc) . "] Systemd unit contains no embedded secrets (uses env file)");
+
+    my $runs_as_root = ($sc =~ /^User=root\b/m) ? 1 : 0;
+    ok(!$runs_as_root, "[" . basename($svc) . "] Systemd unit does not hardcode User=root");
 }

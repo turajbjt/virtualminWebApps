@@ -123,6 +123,7 @@ sub script_netdata_install
 
     my $has_podman = VirtualminWebApps::Common::has_command('podman');
     my $runtime = $has_podman ? "podman" : "docker";
+    my $run_user = $has_podman ? $user : "root";
 
     my $exec_start = "/usr/bin/$runtime run --rm --name $service_name " .
                      "-p 127.0.0.1:$port:19999 " .
@@ -145,12 +146,17 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$run_user
+Group=$group
 WorkingDirectory=$config_dir
 ExecStart=$exec_start
 Restart=always
 RestartSec=5s
 LimitNOFILE=65535
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

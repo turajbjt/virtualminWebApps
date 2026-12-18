@@ -130,16 +130,20 @@ sub script_umami_install
     my $dbhost = $defs->{'host'} || "127.0.0.1";
 
     my $db_url = "mysql://$dbuser:$dbpass\@$dbhost:3306/$dbname";
-    my $app_secret = join('', map { ('a'..'z','0'..'9')[rand 36] } 1..32);
+    my $app_secret = VirtualminWebApps::Common::random_password(32);
 
     my $has_podman = VirtualminWebApps::Common::has_command('podman');
     my $runtime = $has_podman ? "podman" : "docker";
+    my $run_user = $has_podman ? $user : "root";
+
+    my $env_file = "$data_dir/umami.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "DATABASE_URL=$db_url\nAPP_SECRET=$app_secret\n", 0600);
+    VirtualminWebApps::Common::set_ownership_recursive($env_file, $user, $group);
 
     my $exec_start = "/usr/bin/$runtime run --rm --name $service_name " .
                      "-p 127.0.0.1:$port:3000 " .
-                     "-e DATABASE_URL=" . quotemeta($db_url) . " " .
-                     "-e APP_SECRET=" . quotemeta($app_secret) . " " .
-                     "docker.io/ghcr.io/umami-software/umami:mysql-latest";
+                     "--env-file $env_file " .
+                     "ghcr.io/umami-software/umami:mysql-latest";
 
     my $service_content = <<"EOF";
 [Unit]
@@ -149,12 +153,17 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=root
+User=$run_user
+Group=$group
 WorkingDirectory=$data_dir
 ExecStart=$exec_start
 Restart=always
 RestartSec=5s
 LimitNOFILE=65535
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

@@ -7,7 +7,7 @@ and this project adheres to Semantic Versioning.
 
 ---
 
-## [Unreleased]
+## [2.2.0] - 2026-12-18
 
 ### Security
 - **Core Library Hardening (`lib/Common.pl`, `lib/PortManager.pl`, `lib/ProxyHelper.pl`, `lib/SystemdHelper.pl`)**:
@@ -17,7 +17,9 @@ and this project adheres to Semantic Versioning.
   - Hardened `ProxyHelper` against Apache/Nginx config directive injection, domain path traversal, and non-loopback SSRF in `setup_proxy_pass`.
   - Hardened `SystemdHelper` against `..` traversal, leading-hyphen flag injection (`--now`), and template directive injection; automatically enforces `0600` permissions on systemd unit files containing credentials.
 - **Eliminated Multi-Tenant Secret Exposure**:
-  - Migrated all 12 service templates (`appwrite`, `directus`, `ghostfolio`, `hedgedoc`, `kopia`, `linkding`, `meilisearch`, `minio`, `mumble`, `photoprism`, `planka`, `romm`) from `ExecStart`/unit-embedded secrets to `0600` domain-owned `.env` files (`--env-file` / `EnvironmentFile=`).
+  - Migrated all 14 service installers (`appwrite`, `directus`, `ghost`, `ghostfolio`, `hedgedoc`, `kopia`, `linkding`, `meilisearch`, `minio`, `mumble`, `photoprism`, `planka`, `romm`, `umami`) from `ExecStart`/unit-embedded secrets to `0600` domain-owned `.env` files (`--env-file` / `EnvironmentFile=`), and replaced Umami's non-cryptographic `rand()` secret generation with `Common::random_password(32)`.
+  - Eliminated hardcoded `User=root` across all 6 remaining systemd unit templates (`adguard_home`, `ghost`, `netdata`, `paperless_ngx`, `umami`, `uptime_kuma`) — AdGuard Home now runs as the domain user with `CAP_NET_BIND_SERVICE`, and container services default to rootless Podman under the domain user.
+  - Fixed Umami's invalid double container registry prefix (`docker.io/ghcr.io/...` → `ghcr.io/umami-software/umami:mysql-latest`).
   - Replaced Roundcube's MySQL CLI `-p` flag with `MYSQL_PWD` environment variable and enforced `0600` permissions on sensitive `.env`/config files across 12 apps.
 - **Filesystem & Systemd Hardening Across All 110 Apps**:
   - Eliminated all 13 world-writable `chmod(0777, ...)`, `mybb`'s `chmod(0666, ...)`, and `drupal`'s world-readable `settings.php`.

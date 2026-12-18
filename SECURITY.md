@@ -10,9 +10,9 @@ Only the latest release and the current `main` branch receive active security pa
 
 | Version | Supported | Notes |
 | :--- | :---: | :--- |
-| `2.1.x` | :white_check_mark: | Current stable public release (110 apps) |
-| `2.0.x` | :white_check_mark: | Century Milestone release (100 apps) |
-| `< 2.0.0` | :x: | Legacy releases (upgrade recommended) |
+| `2.2.x` | :white_check_mark: | Current stable public release (110 apps, security hardening milestone) |
+| `2.1.x` | :white_check_mark: | Previous stable release (110 apps) |
+| `< 2.1.0` | :x: | Legacy releases (upgrade recommended) |
 
 ---
 
