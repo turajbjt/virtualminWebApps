@@ -129,8 +129,9 @@ sub script_trilium_install
     my $tar_arch = ($arch eq 'arm64' || $arch eq 'aarch64') ? 'arm64' : 'x64';
     my $filename = "TriliumNextNotes-Server-v$ver-linux-$tar_arch.tar.xz";
     my $url = "https://github.com/TriliumNext/Notes/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/trilium-$dom-$filename";
-    my $tmp_unpack = "/tmp/trilium-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("trilium");
+    my $tmp_file = "$tmp_base/trilium-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/trilium-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;

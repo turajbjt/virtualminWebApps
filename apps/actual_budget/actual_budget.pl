@@ -50,7 +50,7 @@ sub script_actual_budget_site
 
 sub script_actual_budget_versions
 {
-    return ( "24.11.0" );
+    return ( "26.12.0" );
 }
 
 sub script_actual_budget_release
@@ -140,6 +140,18 @@ sub script_actual_budget_install
     }
 
     return (1, "Actual Budget v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_actual_budget_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "actual-budget-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "actual_budget");
+    return 1;
 }
 
 1;

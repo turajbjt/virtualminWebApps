@@ -129,12 +129,13 @@ sub script_phpbb_install
     my ($major, $minor) = ($ver =~ /^(\d+)\.(\d+)/);
     my $filename = "phpBB-$ver.zip";
     my $url = "https://download.phpbb.com/pub/release/$major.$minor/$ver/$filename";
-    my $tmp_file = "/tmp/phpbb-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("phpbb");
+    my $tmp_file = "$tmp_base/phpbb-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/phpbb-extract-$dom";
+    my $tmp_extract = "$tmp_base/phpbb-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

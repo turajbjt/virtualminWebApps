@@ -12,11 +12,11 @@ This classification includes **6 Applications** ready for 1-click deployment on 
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Appwrite** | `1.6.0` | `1` | Complete Backend-as-a-Service Platform (Container Daemon) | [App Readme](../../apps/appwrite/README.md) |
-| **Forgejo** | `17.0.1` | `3` | Standalone Go Binary + Systemd + Git Reverse Proxy | [App Readme](../../apps/forgejo/README.md) |
+| **Appwrite** | `2.8.1` | `1` | Complete Backend-as-a-Service Platform (Container Daemon) | [App Readme](../../apps/appwrite/README.md) |
+| **Forgejo** | `17.0.4` | `3` | Standalone Go Binary + Systemd + Git Reverse Proxy | [App Readme](../../apps/forgejo/README.md) |
 | **IT-Tools** | `2024.10.22` | `3` | Standalone Web Developer & Sysadmin Utilities | [App Readme](../../apps/it_tools/README.md) |
-| **n8n** | `1.70.0` | `1` | Workflow Automation & Integration Platform (Container Daemon) | [App Readme](../../apps/n8n/README.md) |
-| **PocketBase** | `0.25.9` | `1` | Realtime Backend & Embedded SQLite (Go Binary) | [App Readme](../../apps/pocketbase/README.md) |
+| **n8n** | `3.6.8` | `1` | Workflow Automation & Integration Platform (Container Daemon) | [App Readme](../../apps/n8n/README.md) |
+| **PocketBase** | `0.40.6` | `1` | Realtime Backend & Embedded SQLite (Go Binary) | [App Readme](../../apps/pocketbase/README.md) |
 | **Woodpecker CI** | `3.0.0` | `1` | Lightweight Pipeline CI Server (Go Binary + Systemd) | [App Readme](../../apps/woodpecker/README.md) |
 
 ---
@@ -26,7 +26,7 @@ This classification includes **6 Applications** ready for 1-click deployment on 
 ### Forgejo
 
 * **Category**: Development
-* **Version**: `17.0.1` | **Build**: `3`
+* **Version**: `17.0.4` | **Build**: `3`
 * **Upstream**: [https://forgejo.org](https://forgejo.org)
 * **Architecture**: Standalone static Go binary with MariaDB database backend and systemd unit (`forgejo-<domain>.service`).
 * **Ports**:
@@ -47,7 +47,7 @@ This classification includes **6 Applications** ready for 1-click deployment on 
 ### n8n
 
 * **Category**: Development
-* **Version**: `1.70.0` | **Build**: `1`
+* **Version**: `3.6.8` | **Build**: `1`
 * **Upstream**: [https://n8n.io](https://n8n.io)
 * **Architecture**: Fair-code workflow automation platform (Zapier alternative) connecting webhooks, APIs, and AI agents via a visual editor. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -56,7 +56,7 @@ This classification includes **6 Applications** ready for 1-click deployment on 
 ### PocketBase
 
 * **Category**: Development
-* **Version**: `0.25.9` | **Build**: `1`
+* **Version**: `0.40.6` | **Build**: `1`
 * **Upstream**: [https://pocketbase.io](https://pocketbase.io)
 * **Architecture**: Single standalone Go binary providing an embedded SQLite database with real-time SSE/WebSocket subscriptions, built-in auth, file storage, and web admin dashboard. Managed via systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -74,7 +74,7 @@ This classification includes **6 Applications** ready for 1-click deployment on 
 ### Appwrite
 
 * **Category**: Development
-* **Version**: `1.6.0` | **Build**: `1`
+* **Version**: `2.8.1` | **Build**: `1`
 * **Upstream**: [https://appwrite.io](https://appwrite.io)
 * **Architecture**: Complete Backend-as-a-Service providing authentication, databases, file storage, and serverless functions. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / MariaDB.

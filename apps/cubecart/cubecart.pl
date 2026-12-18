@@ -47,7 +47,7 @@ sub script_cubecart_site
 
 sub script_cubecart_versions
 {
-    return ( "6.5.7", "6.5.6" );
+    return ( "6.8.7", "6.5.6" );
 }
 
 sub script_cubecart_release
@@ -120,8 +120,8 @@ sub script_cubecart_check
 sub script_cubecart_files
 {
     my ($d, $ver, $opts) = @_;
-    my $filename = "cubecart-v$ver.zip";
-    my $url = "https://github.com/cubecart/v6/archive/refs/tags/$ver.zip";
+    my $filename = "CubeCart-$ver.zip";
+    my $url = "https://github.com/cubecart/v6/releases/download/$ver/$filename";
 
     return (
         {
@@ -142,13 +142,14 @@ sub script_cubecart_install
     my $target_dir = $opts->{'dir'} ? "$doc_root/$opts->{'dir'}" : $doc_root;
     make_path($target_dir) if !-d $target_dir;
 
-    my $download_url = "https://github.com/cubecart/v6/archive/refs/tags/$ver.zip";
-    my $tmp_file = "/tmp/cc-$dom-$ver.zip";
+    my $download_url = "https://github.com/cubecart/v6/releases/download/$ver/CubeCart-$ver.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("cubecart");
+    my $tmp_file = "$tmp_base/cc-$dom-$ver.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/cc-extract-$dom";
+    my $tmp_extract = "$tmp_base/cc-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

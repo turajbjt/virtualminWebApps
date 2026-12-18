@@ -50,7 +50,7 @@ sub script_pairdrop_site
 
 sub script_pairdrop_versions
 {
-    return ( "1.10.8" );
+    return ( "1.11.3" );
 }
 
 sub script_pairdrop_release
@@ -139,6 +139,18 @@ sub script_pairdrop_install
     }
 
     return (1, "PairDrop v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_pairdrop_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "pairdrop-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "pairdrop");
+    return 1;
 }
 
 1;

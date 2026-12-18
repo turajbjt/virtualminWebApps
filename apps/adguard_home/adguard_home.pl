@@ -50,7 +50,7 @@ sub script_adguard_home_site
 
 sub script_adguard_home_versions
 {
-    return ( "0.107.80", "0.107.65" );
+    return ( "1.0.2", "0.107.80" );
 }
 
 sub script_adguard_home_release
@@ -146,7 +146,8 @@ sub script_adguard_home_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $archive_name = "AdGuardHome_linux_$arch.tar.gz";
     my $download_url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v$ver/$archive_name";
-    my $tmp_file = "/tmp/$archive_name";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("adguard_home");
+    my $tmp_file = "$tmp_base/$archive_name";
 
     # Download if not already cached
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file);
@@ -250,7 +251,8 @@ sub script_adguard_home_upgrade
     my $arch = VirtualminWebApps::Common::get_arch();
     my $archive_name = "AdGuardHome_linux_$arch.tar.gz";
     my $download_url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v$ver/$archive_name";
-    my $tmp_file = "/tmp/$archive_name";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("adguard_home");
+    my $tmp_file = "$tmp_base/$archive_name";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file);
     return (0, "Failed to download update: $err") if !$ok;

@@ -127,8 +127,9 @@ sub script_monica_install
 
     my $filename = "monica-v$ver.tar.bz2";
     my $url = "https://github.com/monicahq/monica/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/monica-$dom-$filename";
-    my $tmp_unpack = "/tmp/monica-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("monica");
+    my $tmp_file = "$tmp_base/monica-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/monica-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;
@@ -188,7 +189,7 @@ sub script_monica_install
     for my $sub ("storage", "storage/framework", "storage/framework/cache", "storage/framework/sessions", "storage/framework/views", "storage/logs", "bootstrap/cache") {
         my $p = "$target_dir/$sub";
         make_path($p) if !-d $p;
-        chmod(0777, $p);
+        chmod(0770, $p);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

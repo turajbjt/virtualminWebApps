@@ -10,15 +10,15 @@ Only the latest release and the current `main` branch receive active security pa
 
 | Version | Supported | Notes |
 | :--- | :---: | :--- |
-| `1.11.x` | :white_check_mark: | Current stable public release |
-| `1.10.x` | :white_check_mark: | PCI DSS compliance & secret scanning milestone |
-| `< 1.10.0` | :x: | Legacy development builds (upgrade recommended) |
+| `2.1.x` | :white_check_mark: | Current stable public release (110 apps) |
+| `2.0.x` | :white_check_mark: | Century Milestone release (100 apps) |
+| `< 2.0.0` | :x: | Legacy releases (upgrade recommended) |
 
 ---
 
 ## Reporting a Vulnerability
 
-If you discover a potential security vulnerability within this repository, its shared libraries (`lib/`), CLI tools (`setup.sh`), or any of the 69 application installer scripts (`apps/`), please report it responsibly.
+If you discover a potential security vulnerability within this repository, its shared libraries (`lib/`), CLI tools (`setup.sh`, `install.sh`), or any of the 110 application installer scripts (`apps/`), please report it responsibly.
 
 ### Responsible Disclosure Process
 

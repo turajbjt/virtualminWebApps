@@ -47,7 +47,7 @@ sub script_roundcube_site
 
 sub script_roundcube_versions
 {
-    return ( "1.6.9" );
+    return ( "1.7.7", "1.6.11" );
 }
 
 sub script_roundcube_release
@@ -96,6 +96,10 @@ sub script_roundcube_check
     if (!$d->{'mysql'}) {
         return "Roundcube requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.1", "intl", "mbstring", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -127,8 +131,9 @@ sub script_roundcube_install
 
     my $filename = "roundcubemail-$ver-complete.tar.gz";
     my $url = "https://github.com/roundcube/roundcubemail/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/roundcube-$dom-$filename";
-    my $tmp_unpack = "/tmp/roundcube-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("roundcube");
+    my $tmp_file = "$tmp_base/roundcube-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/roundcube-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -156,11 +161,12 @@ sub script_roundcube_install
         my $dbuser = $defs->{'dbuser'} || $user;
         my $dbpass = $defs->{'dbpass'} || '';
 
-        # Import SQL schema if available
+        # Import SQL schema if available (use MYSQL_PWD env var to prevent password exposure in process list)
         if (-f "$target_dir/SQL/mysql.initial.sql") {
-            my $mysql_cmd = "mysql -u " . quotemeta($dbuser);
-            $mysql_cmd .= " -p" . quotemeta($dbpass) if $dbpass;
-            $mysql_cmd .= " " . quotemeta($dbname) . " < $target_dir/SQL/mysql.initial.sql 2>/dev/null";
+            local $ENV{'MYSQL_PWD'} = $dbpass if $dbpass;
+            my $mysql_cmd = "mysql -u " . quotemeta($dbuser) .
+                            " " . quotemeta($dbname) .
+                            " < " . quotemeta("$target_dir/SQL/mysql.initial.sql") . " 2>/dev/null";
             system($mysql_cmd);
         }
 
@@ -176,13 +182,14 @@ sub script_roundcube_install
             print $cfh "\$config['des_key'] = '$des_key';\n";
             print $cfh "\$config['plugins'] = array('archive', 'zipdownload');\n";
             close($cfh);
+            VirtualminWebApps::Common::secure_file_permissions("$target_dir/config/config.inc.php", 0600);
         }
     }
 
-    # Ensure writable temp and logs directories
+    # Ensure writable temp and logs directories (restricted to owner/group, never world-writable)
     for my $sub ("temp", "logs") {
         if (-d "$target_dir/$sub") {
-            chmod(0777, "$target_dir/$sub");
+            chmod(0770, "$target_dir/$sub");
         }
     }
 

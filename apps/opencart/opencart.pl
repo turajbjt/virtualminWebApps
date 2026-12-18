@@ -149,12 +149,13 @@ sub script_opencart_install
 
     my $filename = "opencart-$ver.zip";
     my $download_url = "https://github.com/opencart/opencart/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/ocart-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("opencart");
+    my $tmp_file = "$tmp_base/ocart-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/ocart-extract-$dom";
+    my $tmp_extract = "$tmp_base/ocart-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);
@@ -168,10 +169,12 @@ sub script_opencart_install
 
     # Prepare config files
     if (-f "$target_dir/config-dist.php" && !-f "$target_dir/config.php") {
-        system("cp -f $target_dir/config-dist.php $target_dir/config.php");
+        system("cp -f " . quotemeta("$target_dir/config-dist.php") . " " . quotemeta("$target_dir/config.php"));
+        VirtualminWebApps::Common::secure_file_permissions("$target_dir/config.php", 0600);
     }
     if (-f "$target_dir/admin/config-dist.php" && !-f "$target_dir/admin/config.php") {
-        system("cp -f $target_dir/admin/config-dist.php $target_dir/admin/config.php");
+        system("cp -f " . quotemeta("$target_dir/admin/config-dist.php") . " " . quotemeta("$target_dir/admin/config.php"));
+        VirtualminWebApps::Common::secure_file_permissions("$target_dir/admin/config.php", 0600);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

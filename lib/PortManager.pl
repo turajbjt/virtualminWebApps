@@ -1,6 +1,6 @@
 # lib/PortManager.pl
 # Dynamic TCP port detection and allocation for Virtualmin reverse-proxied services
-# Hardened with input validation against out-of-range port requests
+# Hardened with input validation against out-of-range port requests and newline injection
 package VirtualminWebApps::PortManager;
 
 use strict;
@@ -13,7 +13,7 @@ sub is_port_in_use
     my ($port, $ip) = @_;
     $ip ||= '127.0.0.1';
 
-    return 1 if !defined($port) || $port !~ /^\d+$/ || $port < 1 || $port > 65535;
+    return 1 if !defined($port) || $port !~ /^\d+\z/ || $port < 1 || $port > 65535;
 
     # 1. Attempt connection
     my $sock = IO::Socket::INET->new(
@@ -50,8 +50,9 @@ sub is_port_in_use
 sub find_free_port
 {
     my ($start_port, $max_port, $ip) = @_;
-    $start_port = 8000 if !defined($start_port) || $start_port !~ /^\d+$/ || $start_port < 1024 || $start_port > 65535;
-    $max_port   = $start_port + 1000 if !defined($max_port) || $max_port !~ /^\d+$/ || $max_port < $start_port || $max_port > 65535;
+    $start_port = 8000 if !defined($start_port) || $start_port !~ /^\d+\z/ || $start_port < 1024 || $start_port > 65535;
+    $max_port   = ($start_port + 1000 > 65535 ? 65535 : $start_port + 1000)
+        if !defined($max_port) || $max_port !~ /^\d+\z/ || $max_port < $start_port || $max_port > 65535;
     $ip         ||= '127.0.0.1';
 
     for (my $p = $start_port; $p <= $max_port; $p++) {
@@ -61,6 +62,18 @@ sub find_free_port
     }
 
     return undef;
+}
+
+# allocate_port($d, $start_port, [$max_port], [$ip])
+# Domain-aware convenience wrapper around find_free_port
+sub allocate_port
+{
+    my ($d, $start_port, $max_port, $ip) = @_;
+    # Also support being called as allocate_port($start_port, $max_port) without $d hashref
+    if (!ref($d) && defined($d) && $d =~ /^\d+\z/) {
+        return &find_free_port($d, $start_port, $max_port);
+    }
+    return &find_free_port($start_port, $max_port, $ip);
 }
 
 1;

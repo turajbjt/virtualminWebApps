@@ -50,7 +50,7 @@ sub script_n8n_site
 
 sub script_n8n_versions
 {
-    return ( "1.70.0" );
+    return ( "3.6.8" );
 }
 
 sub script_n8n_release
@@ -132,7 +132,7 @@ sub script_n8n_install
                      "-e N8N_PORT=5678 " .
                      "-e N8N_PROTOCOL=$proto " .
                      "-e WEBHOOK_URL=$public_url " .
-                     "docker.io/n8nio/n8n:latest";
+                     "docker.io/n8nio/n8n:$ver";
 
     my $service_content = <<"EOF";
 [Unit]

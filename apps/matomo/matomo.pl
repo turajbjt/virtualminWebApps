@@ -149,12 +149,13 @@ sub script_matomo_install
 
     my $filename = ($ver eq 'latest') ? "matomo.zip" : "matomo-$ver.zip";
     my $download_url = "https://builds.matomo.org/$filename";
-    my $tmp_file = "/tmp/matomo-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("matomo");
+    my $tmp_file = "$tmp_base/matomo-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/matomo-extract-$dom";
+    my $tmp_extract = "$tmp_base/matomo-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);
@@ -195,6 +196,7 @@ trusted_hosts[] = "$dom"
 assume_secure_protocol = 1
 EOF
         close($cfh);
+        VirtualminWebApps::Common::secure_file_permissions($config_ini, 0600);
         VirtualminWebApps::Common::set_ownership_recursive($config_ini, $user, $group);
     }
 

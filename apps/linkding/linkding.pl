@@ -50,7 +50,7 @@ sub script_linkding_site
 
 sub script_linkding_versions
 {
-    return ( "1.38.1" );
+    return ( "1.47.0" );
 }
 
 sub script_linkding_release
@@ -117,13 +117,16 @@ sub script_linkding_install
     my $admin_pass = VirtualminWebApps::Common::random_password(16);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/linkding.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "LD_SUPERUSER_NAME=$admin_user\nLD_SUPERUSER_PASSWORD=$admin_pass\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'       => $user,
         'APP_DIR'    => $app_dir,
         'DATA_DIR'   => $data_dir,
         'PORT'       => $port,
-        'ADMIN_USER' => $admin_user,
-        'ADMIN_PASS' => $admin_pass,
+        'ENV_FILE'   => $env_file,
         'VERSION'    => $version,
         'ENGINE'     => $engine,
     );
@@ -146,6 +149,18 @@ sub script_linkding_install
     }
 
     return (1, "Linkding v$version successfully installed and reverse proxied on port $port. Admin password generated.");
+}
+
+
+sub script_linkding_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "linkding-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "linkding");
+    return 1;
 }
 
 1;

@@ -16,5 +16,11 @@ Restart=always
 RestartSec=5s
 LimitNOFILE=65535
 
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
 [Install]
 WantedBy=multi-user.target

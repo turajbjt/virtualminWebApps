@@ -127,8 +127,9 @@ sub script_limesurvey_install
 
     my $filename = "limesurvey$ver+260832.zip";
     my $url = "https://download.limesurvey.org/latest-v6.x/$filename";
-    my $tmp_file = "/tmp/limesurvey-$dom-$filename";
-    my $tmp_unpack = "/tmp/limesurvey-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("limesurvey");
+    my $tmp_file = "$tmp_base/limesurvey-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/limesurvey-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;

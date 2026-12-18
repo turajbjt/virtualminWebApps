@@ -8,10 +8,17 @@ User=${USER}
 WorkingDirectory=${APP_DIR}
 Environment="KOPIA_CONFIG_PATH=${CONFIG_DIR}/repository.config"
 Environment="KOPIA_CACHE_DIRECTORY=${CACHE_DIR}"
-ExecStart=${BIN_PATH} server start --address 127.0.0.1:${PORT} --server-username=${USER} --server-password=${SERVER_PASS} --without-password
+EnvironmentFile=${ENV_FILE}
+ExecStart=${BIN_PATH} server start --address 127.0.0.1:${PORT} --without-password
 Restart=always
 RestartSec=10
 LimitNOFILE=65536
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target

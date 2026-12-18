@@ -127,8 +127,9 @@ sub script_leantime_install
 
     my $filename = "Leantime-v$ver.tar.gz";
     my $url = "https://github.com/Leantime/leantime/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/leantime-$dom-$filename";
-    my $tmp_unpack = "/tmp/leantime-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("leantime");
+    my $tmp_file = "$tmp_base/leantime-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/leantime-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 400);
     return (0, "Download failed: $err") if !$ok;

@@ -50,7 +50,7 @@ sub script_vikunja_site
 
 sub script_vikunja_versions
 {
-    return ( "2.8.0" );
+    return ( "2.9.1" );
 }
 
 sub script_vikunja_release
@@ -129,7 +129,8 @@ sub script_vikunja_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "vikunja-v$ver-linux-$arch-full.zip";
     my $download_url = "https://github.com/go-vikunja/vikunja/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/vikunja-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("vikunja");
+    my $tmp_file = "$tmp_base/vikunja-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -173,6 +174,7 @@ EOF
     if (open(my $cfh, ">", $config_path)) {
         print $cfh $conf_content;
         close($cfh);
+        VirtualminWebApps::Common::secure_file_permissions($config_path, 0600);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($install_dir, $user, $group);

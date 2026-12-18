@@ -141,8 +141,9 @@ sub script_osticket_install
 
     my $filename = "osTicket-v$ver.zip";
     my $url = "https://github.com/osTicket/osTicket/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/osticket-$dom-$filename";
-    my $tmp_unpack = "/tmp/osticket-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("osticket");
+    my $tmp_file = "$tmp_base/osticket-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/osticket-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

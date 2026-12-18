@@ -12,7 +12,7 @@ This classification includes **2 Applications** ready for 1-click deployment on 
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Baikal** | `0.13.0` | `3` | Lightweight CalDAV & CardDAV Contacts/Calendar Sync | [App Readme](../../apps/baikal/README.md) |
+| **Baikal** | `0.13.1` | `3` | Lightweight CalDAV & CardDAV Contacts/Calendar Sync | [App Readme](../../apps/baikal/README.md) |
 | **Syncthing** | `1.29.2` | `1` | Continuous Decentralized File Synchronization (Go Binary) | [App Readme](../../apps/syncthing/README.md) |
 
 ---
@@ -22,7 +22,7 @@ This classification includes **2 Applications** ready for 1-click deployment on 
 ### Baikal
 
 * **Category**: Sync
-* **Version**: `0.13.0` | **Build**: `3`
+* **Version**: `0.13.1` | **Build**: `3`
 * **Upstream**: [https://sabre.io/baikal/](https://sabre.io/baikal/)
 * **Architecture**: Lightweight CalDAV and CardDAV server for cross-device contacts and calendar synchronization.
 * **Database**: SQLite / MariaDB.

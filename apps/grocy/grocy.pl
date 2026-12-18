@@ -47,7 +47,7 @@ sub script_grocy_site
 
 sub script_grocy_versions
 {
-    return ( "4.4.2", "latest" );
+    return ( "4.7.1", "4.4.2", "latest" );
 }
 
 sub script_grocy_release
@@ -123,7 +123,8 @@ sub script_grocy_install
     my $tag = ($ver eq 'latest') ? "4.4.2" : $ver;
     my $filename = "grocy_$tag.zip";
     my $url = "https://github.com/grocy/grocy/releases/download/v$tag/$filename";
-    my $tmp_file = "/tmp/grocy-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("grocy");
+    my $tmp_file = "$tmp_base/grocy-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

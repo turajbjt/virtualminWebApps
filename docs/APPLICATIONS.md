@@ -125,7 +125,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 1. Vaultwarden
 * **Category**: Security
-* **Version**: `1.32.7` | **Build**: `3`
+* **Version**: `1.37.5` | **Build**: `3`
 * **Upstream**: [https://github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
 * **Architecture**: Standalone daemon or rootless container managed by systemd, listening on `127.0.0.1:8000` and reverse-proxied by Apache/Nginx.
 * **Requirements**: SSL/HTTPS enabled on the domain (Bitwarden clients enforce Web Crypto APIs).
@@ -139,7 +139,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 2. AdGuard Home
 * **Category**: System / DNS
-* **Version**: `0.107.80` | **Build**: `3`
+* **Version**: `1.0.2` | **Build**: `3`
 * **Upstream**: [https://adguard.com/en/adguard-home.html](https://adguard.com/en/adguard-home.html)
 * **Architecture**: Standalone pre-compiled Go binary (amd64, arm64, armv7) managed by systemd (`adguard-home-<domain>.service`).
 * **Ports**:
@@ -173,7 +173,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 5. File Browser
 * **Category**: System
-* **Version**: `2.30.0` | **Build**: `3`
+* **Version**: `2.63.23` | **Build**: `3`
 * **Upstream**: [https://filebrowser.org](https://filebrowser.org)
 * **Architecture**: Single static Go binary (~15MB RAM) running as a systemd service under the domain user.
 * **Default Port**: `127.0.0.1:8085` (reverse-proxied to domain root).
@@ -184,7 +184,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 6. Forgejo
 * **Category**: Development
-* **Version**: `17.0.1` | **Build**: `3`
+* **Version**: `17.0.4` | **Build**: `3`
 * **Upstream**: [https://forgejo.org](https://forgejo.org)
 * **Architecture**: Standalone static Go binary with MariaDB database backend and systemd unit (`forgejo-<domain>.service`).
 * **Ports**:
@@ -197,7 +197,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 7. Nextcloud
 * **Category**: Cloud
-* **Version**: `30.0.6` | **Build**: `3`
+* **Version**: `35.0.4` | **Build**: `3`
 * **Upstream**: [https://nextcloud.com](https://nextcloud.com)
 * **Architecture**: Standard PHP 8.1+ with MariaDB/MySQL.
 * **Installation**: Automated via Nextcloud's `occ maintenance:install` CLI.
@@ -208,7 +208,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 8. ownCloud Classic
 * **Category**: Cloud
-* **Version**: `10.13.4` | **Build**: `3`
+* **Version**: `10.15.0` | **Build**: `3`
 * **Upstream**: [https://owncloud.com](https://owncloud.com)
 * **Architecture**: PHP with MariaDB/MySQL.
 * **Data Directory**: `/home/<domain>/owncloud-data` outside `public_html`.
@@ -226,7 +226,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 10. BookStack
 * **Category**: Wiki
-* **Version**: `24.05.4` | **Build**: `3`
+* **Version**: `26.12.1` | **Build**: `3`
 * **Upstream**: [https://www.bookstackapp.com](https://www.bookstackapp.com)
 * **Architecture**: Laravel PHP with MariaDB.
 * **Installation**: Automated `.env` configuration, `artisan key:generate`, and database migration execution.
@@ -254,7 +254,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 13. Dolibarr ERP & CRM
 * **Category**: Business
-* **Version**: `20.0.2` | **Build**: `3`
+* **Version**: `24.0.4` | **Build**: `3`
 * **Upstream**: [https://www.dolibarr.org](https://www.dolibarr.org)
 * **Architecture**: PHP with MariaDB.
 * **Document Isolation**: Uploaded business invoices and documents stored in `/home/<domain>/dolibarr-documents` outside `public_html`.
@@ -296,7 +296,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 18. AbanteCart
 * **Category**: Commerce
-* **Version**: `1.4.1` | **Build**: `3`
+* **Version**: `1.4.4` | **Build**: `3`
 * **Upstream**: [https://www.abantecart.com](https://www.abantecart.com)
 
 ---
@@ -327,7 +327,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 22. CubeCart
 * **Category**: Commerce
-* **Version**: `6.5.7` | **Build**: `3`
+* **Version**: `6.8.7` | **Build**: `3`
 * **Upstream**: [https://www.cubecart.com](https://www.cubecart.com)
 * **Architecture**: Full-featured PHP/MariaDB shopping cart with pre-configured database parameters.
 
@@ -353,7 +353,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 25. Drupal
 * **Category**: CMS
-* **Version**: `10.3.5` | **Build**: `3`
+* **Version**: `11.1.5` | **Build**: `3`
 * **Upstream**: [https://www.drupal.org](https://www.drupal.org)
 * **Architecture**: Enterprise PHP/MariaDB CMS with pre-configured `sites/default/settings.php` and hash salts.
 
@@ -395,7 +395,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 30. SuiteCRM
 * **Category**: Business
-* **Version**: `8.10.2` | **Build**: `3`
+* **Version**: `8.10.4` | **Build**: `3`
 * **Upstream**: [https://suitecrm.com](https://suitecrm.com)
 * **Architecture**: Enterprise-grade customer relationship management (CRM) application with modular business workflows and automated permissions.
 * **Database**: MariaDB / MySQL.
@@ -422,7 +422,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 33. CyberChef
 * **Category**: Utilities
-* **Version**: `11.5.0` | **Build**: `3`
+* **Version**: `11.7.0` | **Build**: `3`
 * **Upstream**: [https://gchq.github.io/CyberChef/](https://gchq.github.io/CyberChef/)
 * **Architecture**: GCHQ's "Cyber Swiss Army Knife" — 100% client-side HTML5 & WebAssembly web app. Zero server-side runtime or database requirement.
 
@@ -438,7 +438,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 35. Roundcube Webmail
 * **Category**: Email
-* **Version**: `1.6.9` | **Build**: `3`
+* **Version**: `1.7.7` | **Build**: `3`
 * **Upstream**: [https://roundcube.net](https://roundcube.net)
 * **Architecture**: Modern, browser-based multilingual IMAP webmail platform with automated MySQL schema import, random DES key generation, and local Dovecot/Postfix integration.
 * **Database**: MariaDB / MySQL.
@@ -447,7 +447,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 36. phpMyAdmin
 * **Category**: Database
-* **Version**: `5.2.1` | **Build**: `3`
+* **Version**: `5.2.3` | **Build**: `3`
 * **Upstream**: [https://www.phpmyadmin.net](https://www.phpmyadmin.net)
 * **Architecture**: The premier web-based MySQL/MariaDB management tool. Auto-generates a unique 32-character Blowfish encryption secret and isolated cache directory.
 * **Database**: MariaDB / MySQL.
@@ -465,7 +465,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 38. Kanboard
 * **Category**: Project
-* **Version**: `1.2.40` | **Build**: `3`
+* **Version**: `1.2.59` | **Build**: `3`
 * **Upstream**: [https://kanboard.org](https://kanboard.org)
 * **Architecture**: Minimalist visual Kanban board project management tool. Uses zero-configuration SQLite backend by default or optional MariaDB.
 * **Database**: SQLite / MariaDB.
@@ -491,7 +491,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 41. FreshRSS
 * **Category**: News
-* **Version**: `1.24.3` | **Build**: `3`
+* **Version**: `1.31.0` | **Build**: `3`
 * **Upstream**: [https://freshrss.org](https://freshrss.org)
 * **Architecture**: Fast, lightweight self-hosted RSS/Atom feed aggregator with multi-user accounts, full-text search, and third-party mobile client API support (Google Reader / Fever).
 * **Database**: MariaDB / MySQL or SQLite.
@@ -509,7 +509,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 43. Lychee
 * **Category**: Media
-* **Version**: `7.13.0` | **Build**: `3`
+* **Version**: `7.13.2` | **Build**: `3`
 * **Upstream**: [https://lycheeorg.github.io](https://lycheeorg.github.io)
 * **Architecture**: Self-hosted photo management system and album gallery with full EXIF inspection, public/private sharing, and responsive layouts.
 * **Database**: MariaDB / MySQL.
@@ -518,7 +518,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 44. Baikal
 * **Category**: Sync
-* **Version**: `0.13.0` | **Build**: `3`
+* **Version**: `0.13.1` | **Build**: `3`
 * **Upstream**: [https://sabre.io/baikal/](https://sabre.io/baikal/)
 * **Architecture**: Lightweight CalDAV and CardDAV server for cross-device contacts and calendar synchronization.
 * **Database**: SQLite / MariaDB.
@@ -527,7 +527,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 45. Grav CMS
 * **Category**: CMS
-* **Version**: `2.2.30` | **Build**: `3`
+* **Version**: `2.2.47` | **Build**: `3`
 * **Upstream**: [https://getgrav.org](https://getgrav.org)
 * **Architecture**: Award-winning flat-file CMS with modern Twig templating, Markdown content authoring, and a pre-packaged Admin Panel.
 * **Database**: Flat-file Markdown/YAML.
@@ -545,7 +545,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 47. SnappyMail
 * **Category**: Email
-* **Version**: `3.0.1` | **Build**: `3`
+* **Version**: `3.3.3` | **Build**: `3`
 * **Upstream**: [https://snappymail.eu](https://snappymail.eu)
 * **Architecture**: Ultra-fast, lightweight webmail client (modern RainLoop fork) engineered with minimal footprint, no required SQL database, OpenPGP message encryption, and full mobile optimization.
 * **Database**: Filesystem / Flat-file (Zero database overhead; connects directly to Dovecot/Postfix or external IMAP/SMTP).
@@ -608,7 +608,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 54. Adminer
 * **Category**: Database
-* **Version**: `4.8.1` | **Build**: `3`
+* **Version**: `6.3.3` | **Build**: `3`
 * **Upstream**: [https://www.adminer.org](https://www.adminer.org)
 * **Architecture**: Ultra-lightweight, single-file database management tool with support for MySQL, MariaDB, PostgreSQL, SQLite, and superior performance.
 * **Database**: Direct connection to Virtualmin database engines.
@@ -626,7 +626,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 56. EspoCRM
 * **Category**: Business
-* **Version**: `10.1.3` | **Build**: `3`
+* **Version**: `10.1.7` | **Build**: `3`
 * **Upstream**: [https://www.espocrm.com](https://www.espocrm.com)
 * **Architecture**: Responsive Single Page Application (SPA) CRM platform enabling companies to manage relationships, sales opportunities, email integration, and workflow automation.
 * **Database**: MariaDB / MySQL.
@@ -671,7 +671,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 61. Vikunja
 * **Category**: Project
-* **Version**: `2.8.0` | **Build**: `3`
+* **Version**: `2.9.1` | **Build**: `3`
 * **Upstream**: [https://vikunja.io](https://vikunja.io)
 * **Architecture**: Modern, self-hostable to-do list and task management system built in Go with an embedded web frontend, managed by systemd and reverse-proxied with SSL.
 * **Database**: Embedded SQLite (or MariaDB).
@@ -680,7 +680,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 62. Gotify
 * **Category**: System
-* **Version**: `3.1.1` | **Build**: `3`
+* **Version**: `3.2.0` | **Build**: `3`
 * **Upstream**: [https://gotify.net](https://gotify.net)
 * **Architecture**: Real-time push notification and messaging server in Go, featuring continuous WebSockets, REST API message dispatch, and native Android app synchronization.
 * **Database**: Embedded SQLite.
@@ -689,7 +689,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 63. Miniflux
 * **Category**: News
-* **Version**: `2.3.5` | **Build**: `3`
+* **Version**: `2.3.6` | **Build**: `3`
 * **Upstream**: [https://miniflux.app](https://miniflux.app)
 * **Architecture**: Minimalist, fast, and opinionated feed reader written in Go, operating as an isolated daemon reverse-proxied by Apache/Nginx with native PostgreSQL database integration.
 * **Database**: PostgreSQL.
@@ -707,7 +707,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 65. Navidrome
 * **Category**: Media
-* **Version**: `0.64.2` | **Build**: `3`
+* **Version**: `0.65.0` | **Build**: `3`
 * **Upstream**: [https://www.navidrome.org](https://www.navidrome.org)
 * **Architecture**: Modern, lightweight music streaming server and Subsonic-compatible API backend written in Go. Operates as an isolated daemon managed by systemd and reverse-proxied by Apache or Nginx.
 * **Database**: Embedded SQLite.
@@ -743,7 +743,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 69. Paperless-ngx
 * **Category**: Documents
-* **Version**: `3.5.0` | **Build**: `3`
+* **Version**: `3.6.2` | **Build**: `3`
 * **Upstream**: [https://docs.paperless-ngx.com](https://docs.paperless-ngx.com)
 * **Architecture**: Automated document indexing, Optical Character Recognition (OCR), and searchable archiving platform running inside an isolated container with systemd integration and reverse proxying.
 * **Database**: SQLite (or PostgreSQL via container).
@@ -752,7 +752,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 70. FreeScout
 * **Category**: Business
-* **Version**: `1.8.146` | **Build**: `1`
+* **Version**: `1.8.255` | **Build**: `1`
 * **Upstream**: [https://freescout.net](https://freescout.net)
 * **Architecture**: Lightweight, self-hosted Help Scout alternative written in PHP (Laravel). Provides shared mailboxes, ticket tracking, and background email polling via user crontab.
 * **Database**: MariaDB / MySQL.
@@ -761,7 +761,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 71. PocketBase
 * **Category**: Development
-* **Version**: `0.25.9` | **Build**: `1`
+* **Version**: `0.40.6` | **Build**: `1`
 * **Upstream**: [https://pocketbase.io](https://pocketbase.io)
 * **Architecture**: Single-binary Go backend with embedded SQLite database, realtime subscriptions via SSE/WebSockets, built-in auth, file storage, and admin dashboard. Managed via systemd and reverse-proxied.
 * **Database**: Embedded SQLite.
@@ -779,7 +779,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 73. Kimai
 * **Category**: Business
-* **Version**: `2.34.0` | **Build**: `1`
+* **Version**: `2.76.0` | **Build**: `1`
 * **Upstream**: [https://www.kimai.org](https://www.kimai.org)
 * **Architecture**: Open-source time tracking, timesheet recording, and invoicing web application built with Symfony and PHP.
 * **Database**: MariaDB / MySQL.
@@ -788,7 +788,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 74. GoToSocial
 * **Category**: Community
-* **Version**: `0.17.4` | **Build**: `1`
+* **Version**: `0.22.6` | **Build**: `1`
 * **Upstream**: [https://gotosocial.org](https://gotosocial.org)
 * **Architecture**: High-performance, lightweight ActivityPub social network server written in Go. Federates with Mastodon and the Fediverse with minimal system overhead. Runs as a systemd service, reverse-proxied over HTTPS with WebSocket support.
 * **Database**: Embedded SQLite.
@@ -797,7 +797,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 75. Audiobookshelf
 * **Category**: Media
-* **Version**: `2.19.5` | **Build**: `1`
+* **Version**: `2.39.0` | **Build**: `1`
 * **Upstream**: [https://www.audiobookshelf.org](https://www.audiobookshelf.org)
 * **Architecture**: Self-hosted audiobook and podcast server with streaming, progress synchronization, multi-user accounts, and mobile companion app support. Runs in an isolated container daemon supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -806,7 +806,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 76. Grocy
 * **Category**: Utilities
-* **Version**: `4.4.2` | **Build**: `1`
+* **Version**: `4.7.1` | **Build**: `1`
 * **Upstream**: [https://grocy.info](https://grocy.info)
 * **Architecture**: Web-based ERP for home and household management (pantry inventory, groceries, recipes, chore management, and battery tracking). Pure PHP application with embedded SQLite database.
 * **Database**: Embedded SQLite.
@@ -815,7 +815,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 77. Stirling-PDF
 * **Category**: Utilities
-* **Version**: `0.44.0` | **Build**: `1`
+* **Version**: `3.6.2` | **Build**: `1`
 * **Upstream**: [https://github.com/Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)
 * **Architecture**: Locally hosted, browser-based PDF manipulation tools (merging, splitting, OCR, conversions, signing). Operates as an isolated container supervised by systemd and reverse-proxied.
 * **Database**: None (stateless file processor).
@@ -833,7 +833,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 79. phpRedisAdmin
 * **Category**: Database
-* **Version**: `1.17.2` | **Build**: `1`
+* **Version**: `1.29.0` | **Build**: `1`
 * **Upstream**: [https://github.com/erikdubbelboer/phpRedisAdmin](https://github.com/erikdubbelboer/phpRedisAdmin)
 * **Architecture**: Lightweight web-based GUI for Redis databases written in PHP. Allows searching keys, inspecting string/hash/list structures, viewing memory stats, and running commands directly from the browser.
 * **Database**: Redis.
@@ -851,7 +851,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 81. Calibre-Web
 * **Category**: Media
-* **Version**: `0.6.24` | **Build**: `1`
+* **Version**: `0.6.28` | **Build**: `1`
 * **Upstream**: [https://github.com/janeczku/calibre-web](https://github.com/janeczku/calibre-web)
 * **Architecture**: Clean, modern web interface for browsing, in-browser reading (ePub, PDF, CBR), and downloading eBooks using a Calibre database. Runs in an isolated container daemon supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite (`metadata.db`).
@@ -860,7 +860,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 82. n8n
 * **Category**: Development
-* **Version**: `1.70.0` | **Build**: `1`
+* **Version**: `3.6.8` | **Build**: `1`
 * **Upstream**: [https://n8n.io](https://n8n.io)
 * **Architecture**: Fair-code workflow automation and integration platform (Zapier alternative) connecting webhooks, APIs, databases, and AI agents via a visual node editor. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -869,7 +869,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 83. Homepage
 * **Category**: System
-* **Version**: `0.10.9` | **Build**: `1`
+* **Version**: `2.10.0` | **Build**: `1`
 * **Upstream**: [https://gethomepage.dev](https://gethomepage.dev)
 * **Architecture**: Modern, secure, highly customizable application dashboard and service status portal. Organizes installed web apps into categorized tiles and queries server hardware and service status metrics.
 * **Database**: None (YAML configuration).
@@ -905,7 +905,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 87. RustDesk Server
 * **Category**: System
-* **Version**: `1.1.12` | **Build**: `1`
+* **Version**: `1.1.16` | **Build**: `1`
 * **Upstream**: [https://rustdesk.com](https://rustdesk.com)
 * **Architecture**: Full-featured, self-hosted remote desktop server written in async Rust. Operates as an on-premises rendezvous and relay server (`hbbs` / `hbbr`) for encrypted remote desktop clients. Supervised by systemd and reverse-proxied.
 * **Database**: None.
@@ -914,7 +914,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 88. Jellyfin
 * **Category**: Media
-* **Version**: `10.9.11` | **Build**: `1`
+* **Version**: `12.4` | **Build**: `1`
 * **Upstream**: [https://jellyfin.org](https://jellyfin.org)
 * **Architecture**: Volunteer-built media streaming server putting you in complete control of movies, shows, music, and live TV. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: None.
@@ -923,7 +923,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 89. Meilisearch
 * **Category**: Utilities
-* **Version**: `1.12.0` | **Build**: `1`
+* **Version**: `1.60.2` | **Build**: `1`
 * **Upstream**: [https://www.meilisearch.com](https://www.meilisearch.com)
 * **Architecture**: Lightning-fast, typo-tolerant open-source search engine in Rust with instant search-as-you-type (<50ms). Supervised by systemd and reverse-proxied.
 * **Database**: Embedded LMDB.
@@ -959,7 +959,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 93. Changedetection.io
 * **Category**: Utilities
-* **Version**: `0.47.06` | **Build**: `1`
+* **Version**: `0.71.4` | **Build**: `1`
 * **Upstream**: [https://changedetection.io](https://changedetection.io)
 * **Architecture**: Automated website change detection, price alert, and restock tracking service with multi-channel notifications. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: None.
@@ -968,7 +968,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 94. Gatus
 * **Category**: System / DNS
-* **Version**: `5.13.1` | **Build**: `1`
+* **Version**: `5.38.0` | **Build**: `1`
 * **Upstream**: [https://gatus.io](https://gatus.io)
 * **Architecture**: Automated service health monitoring dashboard and public status page daemon written in Go with YAML configuration. Supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite.
@@ -977,7 +977,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 95. Shlink
 * **Category**: Utilities
-* **Version**: `4.2.1` | **Build**: `1`
+* **Version**: `5.2.0` | **Build**: `1`
 * **Upstream**: [https://shlink.io](https://shlink.io)
 * **Architecture**: Open-source self-hosted URL shortener with REST API, detailed geolocated analytics, QR codes, and multi-domain support.
 * **Database**: MariaDB / MySQL.
@@ -986,7 +986,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 96. Linkding
 * **Category**: Utilities
-* **Version**: `1.38.1` | **Build**: `1`
+* **Version**: `1.47.0` | **Build**: `1`
 * **Upstream**: [https://github.com/sissbruecker/linkding](https://github.com/sissbruecker/linkding)
 * **Architecture**: Minimalist, fast, tag-based self-hosted bookmark manager with archive snapshotting and browser extensions. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -995,7 +995,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 97. Directus
 * **Category**: CMS
-* **Version**: `11.1.1` | **Build**: `1`
+* **Version**: `12.7.0` | **Build**: `1`
 * **Upstream**: [https://directus.io](https://directus.io)
 * **Architecture**: Instant open-source REST & GraphQL API engine and headless CMS data studio wrapping any SQL database with dynamic permissions. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: SQLite / MariaDB.
@@ -1004,7 +1004,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 98. Kopia
 * **Category**: System / DNS
-* **Version**: `0.18.2` | **Build**: `1`
+* **Version**: `0.23.1` | **Build**: `1`
 * **Upstream**: [https://kopia.io](https://kopia.io)
 * **Architecture**: Fast, secure, end-to-end encrypted and deduplicated server backup management suite with built-in Web UI. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -1013,7 +1013,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 99. Actual Budget
 * **Category**: Finance
-* **Version**: `24.11.0` | **Build**: `1`
+* **Version**: `26.12.0` | **Build**: `1`
 * **Upstream**: [https://actualbudget.org](https://actualbudget.org)
 * **Architecture**: Super fast, privacy-first personal finance app and zero-leak envelope budgeting system with multi-device sync. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -1022,7 +1022,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 100. Planka
 * **Category**: Project
-* **Version**: `1.22.1` | **Build**: `1`
+* **Version**: `2.3.1` | **Build**: `1`
 * **Upstream**: [https://planka.app](https://planka.app)
 * **Architecture**: Real-time collaborative kanban board for agile project and task management with cards, checklists, labels, and attachments. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -1031,7 +1031,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 101. Immich
 * **Category**: Media
-* **Version**: `1.121.0` | **Build**: `1`
+* **Version**: `4.0.0` | **Build**: `1`
 * **Upstream**: [https://immich.app](https://immich.app)
 * **Architecture**: High-performance self-hosted photo and video backup solution with AI facial recognition, object detection, and mobile sync. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / PostgreSQL.
@@ -1040,7 +1040,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 102. HedgeDoc
 * **Category**: Documents
-* **Version**: `1.9.9` | **Build**: `1`
+* **Version**: `1.12.3` | **Build**: `1`
 * **Upstream**: [https://hedgedoc.org](https://hedgedoc.org)
 * **Architecture**: Realtime collaborative markdown notes platform with live preview, math rendering, and permission controls. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / MariaDB.
@@ -1049,7 +1049,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 103. ArchiveBox
 * **Category**: Utilities
-* **Version**: `0.7.2` | **Build**: `1`
+* **Version**: `0.9.77` | **Build**: `1`
 * **Upstream**: [https://archivebox.io](https://archivebox.io)
 * **Architecture**: Powerful, self-hosted web archiving solution preserving HTML, PDF, screenshots, WARC, and media. Supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite.
@@ -1058,7 +1058,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 104. PairDrop
 * **Category**: Utilities
-* **Version**: `1.10.8` | **Build**: `1`
+* **Version**: `1.11.3` | **Build**: `1`
 * **Upstream**: [https://pairdrop.net](https://pairdrop.net)
 * **Architecture**: Local and peer-to-peer web-based file sharing across devices via WebRTC, zero-install instant transfer. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: None.
@@ -1067,7 +1067,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 105. Ghostfolio
 * **Category**: Finance
-* **Version**: `2.133.0` | **Build**: `1`
+* **Version**: `5-alpine` | **Build**: `1`
 * **Upstream**: [https://ghostfol.io](https://ghostfol.io)
 * **Architecture**: Open-source privacy-first wealth management dashboard for personal finances, stocks, ETFs, and crypto. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / PostgreSQL.
@@ -1076,7 +1076,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 106. RomM
 * **Category**: Media
-* **Version**: `3.7.2` | **Build**: `1`
+* **Version**: `5.5.2` | **Build**: `1`
 * **Upstream**: [https://github.com/rommapp/romm](https://github.com/rommapp/romm)
 * **Architecture**: Retrogaming Rom Manager with automated metadata scraping from IGDB, saves syncing, and browser gameplay emulation. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / MariaDB.
@@ -1085,7 +1085,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 107. Stump
 * **Category**: Media
-* **Version**: `0.0.9` | **Build**: `1`
+* **Version**: `0.1.16` | **Build**: `1`
 * **Upstream**: [https://stumpapp.dev](https://stumpapp.dev)
 * **Architecture**: Fast, lightweight comic, manga, and digital book streaming server built with Rust and React with OPDS v1.2/v2.0 support. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -1094,7 +1094,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 108. Appwrite
 * **Category**: Development
-* **Version**: `1.6.0` | **Build**: `1`
+* **Version**: `2.8.1` | **Build**: `1`
 * **Upstream**: [https://appwrite.io](https://appwrite.io)
 * **Architecture**: Complete Backend-as-a-Service providing authentication, databases, file storage, and serverless functions. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite / MariaDB.
@@ -1103,7 +1103,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 109. Mumble
 * **Category**: Chat
-* **Version**: `1.5.634` | **Build**: `1`
+* **Version**: `1.5.939` | **Build**: `1`
 * **Upstream**: [https://www.mumble.info](https://www.mumble.info)
 * **Architecture**: Low-latency, high quality open source voice chat server (Murmur) with end-to-end encryption and administrative web interface. Supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite.
@@ -1112,7 +1112,7 @@ A comprehensive technical reference for all 110 web application installers provi
 
 ### 110. Borgmatic
 * **Category**: System
-* **Version**: `1.9.0` | **Build**: `1`
+* **Version**: `2.2.2` | **Build**: `1`
 * **Upstream**: [https://torsion.org/borgmatic](https://torsion.org/borgmatic)
 * **Architecture**: Automated, declarative, encrypted and deduplicated backup runner for BorgBackup with monitoring hooks and health web status. Supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite.

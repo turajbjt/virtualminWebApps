@@ -47,7 +47,7 @@ sub script_freescout_site
 
 sub script_freescout_versions
 {
-    return ( "1.8.146", "latest" );
+    return ( "1.8.255", "latest" );
 }
 
 sub script_freescout_release
@@ -118,7 +118,7 @@ sub script_freescout_files
 {
     my ($d, $ver, $opts) = @_;
     my $tag = ($ver eq 'latest') ? "1.8.146" : $ver;
-    my $url = "https://github.com/freescout-helpdesk/freescout/releases/download/$tag/freescout-$tag.zip";
+    my $url = "https://github.com/freescout-helpdesk/freescout/archive/refs/tags/$tag.zip";
 
     return (
         {
@@ -140,8 +140,9 @@ sub script_freescout_install
     make_path($target_dir) if !-d $target_dir;
 
     my $tag = ($ver eq 'latest') ? "1.8.146" : $ver;
-    my $url = "https://github.com/freescout-helpdesk/freescout/releases/download/$tag/freescout-$tag.zip";
-    my $tmp_file = "/tmp/freescout-$dom-$tag.zip";
+    my $url = "https://github.com/freescout-helpdesk/freescout/archive/refs/tags/$tag.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("freescout");
+    my $tmp_file = "$tmp_base/freescout-$dom-$tag.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

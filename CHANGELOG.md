@@ -7,6 +7,40 @@ and this project adheres to Semantic Versioning.
 
 ---
 
+## [Unreleased]
+
+### Security
+- **Core Library Hardening (`lib/Common.pl`, `lib/PortManager.pl`, `lib/ProxyHelper.pl`, `lib/SystemdHelper.pl`)**:
+  - Enforced HTTPS-only downloads (including redirect protocol locking) and list-form command execution (zero shell interpolation) in `download_url`, `extract_archive`, `set_ownership_recursive`, and `systemctl`.
+  - Added Zip-Slip / Tar-Slip pre-extraction path traversal validation and `--no-same-owner` in `extract_archive`, plus constant-time SHA-256 verification (`verify_checksum`) and PHP runtime/extension verification (`check_php_version`).
+  - Closed Perl trailing-newline regex bypass (`$` → `\z`) across all validators (`validate_port`, `validate_domain`, `validate_identifier`, `sanitize_path`, `validate_service_name`).
+  - Hardened `ProxyHelper` against Apache/Nginx config directive injection, domain path traversal, and non-loopback SSRF in `setup_proxy_pass`.
+  - Hardened `SystemdHelper` against `..` traversal, leading-hyphen flag injection (`--now`), and template directive injection; automatically enforces `0600` permissions on systemd unit files containing credentials.
+- **Eliminated Multi-Tenant Secret Exposure**:
+  - Migrated all 12 service templates (`appwrite`, `directus`, `ghostfolio`, `hedgedoc`, `kopia`, `linkding`, `meilisearch`, `minio`, `mumble`, `photoprism`, `planka`, `romm`) from `ExecStart`/unit-embedded secrets to `0600` domain-owned `.env` files (`--env-file` / `EnvironmentFile=`).
+  - Replaced Roundcube's MySQL CLI `-p` flag with `MYSQL_PWD` environment variable and enforced `0600` permissions on sensitive `.env`/config files across 12 apps.
+- **Filesystem & Systemd Hardening Across All 110 Apps**:
+  - Eliminated all 13 world-writable `chmod(0777, ...)`, `mybb`'s `chmod(0666, ...)`, and `drupal`'s world-readable `settings.php`.
+  - Migrated all 116 predictable `/tmp/` paths across 67 apps to isolated `0700` temporary directories via `create_secure_temp_dir()` (CWE-377).
+  - Added baseline systemd security directives (`PrivateTmp=true`, `ProtectKernelTunables=true`, `ProtectKernelModules=true`, `ProtectControlGroups=true`, plus `NoNewPrivileges=true` on native daemons) across all 47 `.service` unit templates.
+- **CLI & CI/CD Hardening**:
+  - Fixed Perl code interpolation and path traversal in `setup.sh` (`do_list`, `do_search`, `do_info`), replaced predictable `/tmp` packaging with `mktemp -d` + `.sha256` checksum generation, and added `set -euo pipefail` to `setup.sh` and `install.sh`.
+  - Added least-privilege `permissions: contents: read` to CI, pre-release test gating + SHA-256 checksum publishing in `release.yml`, and `.github/dependabot.yml` for GitHub Actions updates.
+
+### Fixed
+- Implemented 6 previously missing shared library subroutines called by 25+ installers: `Common::random_password`, `Common::write_file_contents`, `Common::set_domain_ownership`, `PortManager::allocate_port`, `ProxyHelper::setup_proxy_pass`, and `SystemdHelper::install_service_from_template`.
+- Added missing `script_<app>_uninstall` hooks to 23 application installers.
+- Repaired all 9 broken (HTTP 404) upstream download URLs (`cubecart`, `forgejo`, `freescout`, `gotosocial`, `kimai`, `owncloud`, `rustdesk`, `shlink`, `thirtybees`) and replaced deprecated Stirling-PDF Docker image (`frooodle/s-pdf` → `docker.stirlingpdf.com/stirlingtools/stirling-pdf`).
+- Replaced raw unquoted `curl | tar` / `curl` invocations in `conduit`, `gatus`, `kopia`, `meilisearch`, `minio`, and `shlink` with `Common::download_url` and `extract_archive`.
+
+### Changed
+- Updated 50+ applications to verified current stable releases (including security updates for Roundcube `1.7.7`, phpMyAdmin `5.2.3`, Adminer `6.3.3`, Vaultwarden `1.37.5`, Nextcloud `35.0.4`, Drupal `11.1.5`, AdGuard Home `1.0.2`, Forgejo `17.0.4`, BookStack `26.12.1`, and 24 containerized services).
+- Pinned versioned `:latest` container image tags to explicit release versions across 7 apps and added minimum PHP version/extension checks to 10 modern PHP apps.
+- Synchronized `SECURITY.md`, `docs/APPLICATIONS.md`, and `docs/categories/*.md`.
+- Expanded automated test suite to 10 files (`tests/10_security_and_contracts.t`) enforcing library contracts, zero world-writable permissions, zero predictable `/tmp` paths, zero embedded service secrets, mandatory uninstall hooks, and systemd hardening.
+
+---
+
 ## [2.1.0] - 2026-11-20
 
 ### Added

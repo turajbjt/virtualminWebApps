@@ -127,8 +127,9 @@ sub script_yourls_install
 
     my $filename = "YOURLS-$ver.tar.gz";
     my $url = "https://github.com/YOURLS/YOURLS/archive/refs/tags/$ver.tar.gz";
-    my $tmp_file = "/tmp/yourls-$dom-$filename";
-    my $tmp_unpack = "/tmp/yourls-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("yourls");
+    my $tmp_file = "$tmp_base/yourls-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/yourls-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -174,6 +175,7 @@ sub script_yourls_install
             if (open(my $out_fh, ">", $conf_file)) {
                 print $out_fh $conf_data;
                 close($out_fh);
+                VirtualminWebApps::Common::secure_file_permissions($conf_file, 0600);
             }
         }
     }

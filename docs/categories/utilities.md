@@ -12,19 +12,19 @@ This classification includes **15 Applications** ready for 1-click deployment on
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **ArchiveBox** | `0.7.2` | `1` | Open-Source Self-Hosted Web Archiving (Container Daemon) | [App Readme](../../apps/archivebox/README.md) |
-| **Changedetection.io** | `0.47.06` | `1` | Web Page Change & Price Monitor (Container Daemon) | [App Readme](../../apps/changedetection/README.md) |
-| **CyberChef** | `11.5.0` | `3` | Client-Side Cyber Security Swiss Army Knife | [App Readme](../../apps/cyberchef/README.md) |
-| **Grocy** | `4.4.2` | `1` | Home Pantry & Asset Management ERP (PHP / SQLite) | [App Readme](../../apps/grocy/README.md) |
-| **Linkding** | `1.38.1` | `1` | Minimalist Self-Hosted Bookmark Manager (Container Daemon) | [App Readme](../../apps/linkding/README.md) |
+| **ArchiveBox** | `0.9.77` | `1` | Open-Source Self-Hosted Web Archiving (Container Daemon) | [App Readme](../../apps/archivebox/README.md) |
+| **Changedetection.io** | `0.71.4` | `1` | Web Page Change & Price Monitor (Container Daemon) | [App Readme](../../apps/changedetection/README.md) |
+| **CyberChef** | `11.7.0` | `3` | Client-Side Cyber Security Swiss Army Knife | [App Readme](../../apps/cyberchef/README.md) |
+| **Grocy** | `4.7.1` | `1` | Home Pantry & Asset Management ERP (PHP / SQLite) | [App Readme](../../apps/grocy/README.md) |
+| **Linkding** | `1.47.0` | `1` | Minimalist Self-Hosted Bookmark Manager (Container Daemon) | [App Readme](../../apps/linkding/README.md) |
 | **LinkStack** | `4.8.8` | `3` | Open-Source Linktree Alternative & Bio Link Hub (PHP) | [App Readme](../../apps/linkstack/README.md) |
-| **Meilisearch** | `1.12.0` | `1` | Fast Open-Source Search Engine (Rust Binary + Systemd) | [App Readme](../../apps/meilisearch/README.md) |
+| **Meilisearch** | `1.60.2` | `1` | Fast Open-Source Search Engine (Rust Binary + Systemd) | [App Readme](../../apps/meilisearch/README.md) |
 | **Microbin** | `2.1.0` | `3` | Lightweight Encrypted Pastebin & File Sharing (Rust Binary) | [App Readme](../../apps/microbin/README.md) |
-| **PairDrop** | `1.10.8` | `1` | Local File Sharing in Browser (Node.js Container + Systemd) | [App Readme](../../apps/pairdrop/README.md) |
+| **PairDrop** | `1.11.3` | `1` | Local File Sharing in Browser (Node.js Container + Systemd) | [App Readme](../../apps/pairdrop/README.md) |
 | **SearXNG** | `2024.11.20` | `1` | Privacy-Respecting Metasearch Engine (Container Daemon) | [App Readme](../../apps/searxng/README.md) |
 | **Shaarli** | `0.16.10` | `3` | Personal Minimalist Bookmarking & Link Sharing | [App Readme](../../apps/shaarli/README.md) |
-| **Shlink** | `4.2.1` | `1` | Self-Hosted URL Shortener with Analytics (PHP / MariaDB) | [App Readme](../../apps/shlink/README.md) |
-| **Stirling-PDF** | `0.44.0` | `1` | Web-Based PDF Tools Suite (Container Daemon) | [App Readme](../../apps/stirling_pdf/README.md) |
+| **Shlink** | `5.2.0` | `1` | Self-Hosted URL Shortener with Analytics (PHP / MariaDB) | [App Readme](../../apps/shlink/README.md) |
+| **Stirling-PDF** | `3.6.2` | `1` | Web-Based PDF Tools Suite (Container Daemon) | [App Readme](../../apps/stirling_pdf/README.md) |
 | **Wallabag** | `2.6.17` | `3` | Self-Hosted Read-It-Later & Article Archiver (PHP / MariaDB) | [App Readme](../../apps/wallabag/README.md) |
 | **YOURLS** | `1.10.6` | `3` | Your Own URL Shortener with Click Analytics & API | [App Readme](../../apps/yourls/README.md) |
 
@@ -35,7 +35,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Changedetection.io
 
 * **Category**: Utilities
-* **Version**: `0.47.06` | **Build**: `1`
+* **Version**: `0.71.4` | **Build**: `1`
 * **Upstream**: [https://changedetection.io](https://changedetection.io)
 * **Architecture**: Automated website change detection, price alert, and restock tracking service with multi-channel notifications. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: None.
@@ -44,7 +44,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### CyberChef
 
 * **Category**: Utilities
-* **Version**: `11.5.0` | **Build**: `3`
+* **Version**: `11.7.0` | **Build**: `3`
 * **Upstream**: [https://gchq.github.io/CyberChef/](https://gchq.github.io/CyberChef/)
 * **Architecture**: GCHQ's "Cyber Swiss Army Knife" — 100% client-side HTML5 & WebAssembly web app. Zero server-side runtime or database requirement.
 
@@ -52,7 +52,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Grocy
 
 * **Category**: Utilities
-* **Version**: `4.4.2` | **Build**: `1`
+* **Version**: `4.7.1` | **Build**: `1`
 * **Upstream**: [https://grocy.info](https://grocy.info)
 * **Architecture**: Web-based ERP for home and household management (groceries, pantry inventory, recipes, tasks, and battery tracking). Pure PHP application with embedded SQLite database.
 * **Database**: Embedded SQLite.
@@ -61,7 +61,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Linkding
 
 * **Category**: Utilities
-* **Version**: `1.38.1` | **Build**: `1`
+* **Version**: `1.47.0` | **Build**: `1`
 * **Upstream**: [https://github.com/sissbruecker/linkding](https://github.com/sissbruecker/linkding)
 * **Architecture**: Minimalist, fast, tag-based self-hosted bookmark manager with archive snapshotting and browser extensions. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -79,7 +79,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Meilisearch
 
 * **Category**: Utilities
-* **Version**: `1.12.0` | **Build**: `1`
+* **Version**: `1.60.2` | **Build**: `1`
 * **Upstream**: [https://www.meilisearch.com](https://www.meilisearch.com)
 * **Architecture**: Lightning-fast, typo-tolerant open-source search engine in Rust with instant search-as-you-type (<50ms). Supervised by systemd and reverse-proxied.
 * **Database**: Embedded LMDB.
@@ -115,7 +115,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Shlink
 
 * **Category**: Utilities
-* **Version**: `4.2.1` | **Build**: `1`
+* **Version**: `5.2.0` | **Build**: `1`
 * **Upstream**: [https://shlink.io](https://shlink.io)
 * **Architecture**: Open-source self-hosted URL shortener with REST API, detailed geolocated analytics, QR codes, and multi-domain support.
 * **Database**: MariaDB / MySQL.
@@ -124,7 +124,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### Stirling-PDF
 
 * **Category**: Utilities
-* **Version**: `0.44.0` | **Build**: `1`
+* **Version**: `3.6.2` | **Build**: `1`
 * **Upstream**: [https://github.com/Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)
 * **Architecture**: Locally hosted, browser-based PDF manipulation tools (merging, splitting, OCR, conversions, signing). Operates as an isolated container supervised by systemd and reverse-proxied.
 * **Database**: None (stateless file processor).
@@ -151,7 +151,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### ArchiveBox
 
 * **Category**: Utilities
-* **Version**: `0.7.2` | **Build**: `1`
+* **Version**: `0.9.77` | **Build**: `1`
 * **Upstream**: [https://archivebox.io](https://archivebox.io)
 * **Architecture**: Open-source self-hosted web archiving solution preserving HTML, PDF, screenshots, WARC, and media. Supervised by systemd and reverse-proxied.
 * **Database**: Embedded SQLite.
@@ -160,7 +160,7 @@ This classification includes **15 Applications** ready for 1-click deployment on
 ### PairDrop
 
 * **Category**: Utilities
-* **Version**: `1.10.8` | **Build**: `1`
+* **Version**: `1.11.3` | **Build**: `1`
 * **Upstream**: [https://pairdrop.net](https://pairdrop.net)
 * **Architecture**: Local and peer-to-peer web-based file sharing across devices via WebRTC, zero-install instant transfer. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: None.

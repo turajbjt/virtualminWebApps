@@ -47,7 +47,7 @@ sub script_bookstack_site
 
 sub script_bookstack_versions
 {
-    return ( "24.05.4", "24.05.3" );
+    return ( "26.12.1", "24.05.4" );
 }
 
 sub script_bookstack_release
@@ -96,6 +96,10 @@ sub script_bookstack_check
     if (!$d->{'mysql'}) {
         return "BookStack requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.2", "mbstring", "xml", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -126,12 +130,13 @@ sub script_bookstack_install
     make_path($target_dir) if !-d $target_dir;
 
     my $url = "https://github.com/BookStackApp/BookStack/archive/refs/tags/v$ver.zip";
-    my $tmp_file = "/tmp/bs-$dom-v$ver.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("bookstack");
+    my $tmp_file = "$tmp_base/bs-$dom-v$ver.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/bs-extract-$dom";
+    my $tmp_extract = "$tmp_base/bs-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);
@@ -164,6 +169,7 @@ sub script_bookstack_install
         $content =~ s|^DB_USERNAME=.*|DB_USERNAME=$dbuser|m;
         $content =~ s|^DB_PASSWORD=.*|DB_PASSWORD=$dbpass|m;
         VirtualminWebApps::ProxyHelper::write_file_contents($env_file, $content);
+        VirtualminWebApps::Common::secure_file_permissions($env_file, 0600);
     }
 
     my $php_bin = `which php 2>/dev/null`;

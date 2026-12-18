@@ -96,6 +96,10 @@ sub script_moodle_check
     if (!$d->{'mysql'}) {
         return "Moodle requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.1", "intl", "mbstring", "xml", "zip");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -128,13 +132,14 @@ sub script_moodle_install
     # Secure moodledata outside document root
     my $data_dir = "$d->{'home'}/moodledata";
     make_path($data_dir) if !-d $data_dir;
-    chmod(0777, $data_dir);
+    chmod(0770, $data_dir);
     VirtualminWebApps::Common::set_ownership_recursive($data_dir, $user, $group);
 
     my $filename = "moodle-latest-404.tgz";
     my $url = "https://packaging.moodle.org/stable404/moodle-latest-404.tgz";
-    my $tmp_file = "/tmp/moodle-$dom-$filename";
-    my $tmp_unpack = "/tmp/moodle-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("moodle");
+    my $tmp_file = "$tmp_base/moodle-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/moodle-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;

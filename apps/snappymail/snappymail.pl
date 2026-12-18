@@ -47,7 +47,7 @@ sub script_snappymail_site
 
 sub script_snappymail_versions
 {
-    return ( "3.0.1" );
+    return ( "3.3.3", "3.0.1" );
 }
 
 sub script_snappymail_release
@@ -124,8 +124,9 @@ sub script_snappymail_install
 
     my $filename = "snappymail-$ver.zip";
     my $url = "https://github.com/the-djmaze/snappymail/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/snappymail-$dom-$filename";
-    my $tmp_unpack = "/tmp/snappymail-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("snappymail");
+    my $tmp_file = "$tmp_base/snappymail-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/snappymail-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

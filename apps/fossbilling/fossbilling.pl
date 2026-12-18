@@ -146,7 +146,8 @@ sub script_fossbilling_install
     my $url = ($ver eq 'latest')
         ? "https://fossbilling.org/downloads/stable"
         : "https://github.com/FOSSBilling/FOSSBilling/releases/download/$ver/FOSSBilling.zip";
-    my $tmp_file = "/tmp/fb-$dom-FOSSBilling.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("fossbilling");
+    my $tmp_file = "$tmp_base/fb-$dom-FOSSBilling.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

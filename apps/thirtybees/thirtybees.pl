@@ -125,7 +125,7 @@ sub script_thirtybees_check
 sub script_thirtybees_files
 {
     my ($d, $ver, $opts) = @_;
-    my $filename = "thirtybees-v$ver.zip";
+    my $filename = "thirtybees-v$ver-php8.2.zip";
     my $url = "https://github.com/thirtybees/thirtybees/releases/download/$ver/$filename";
 
     return (
@@ -147,14 +147,15 @@ sub script_thirtybees_install
     my $target_dir = $opts->{'dir'} ? "$doc_root/$opts->{'dir'}" : $doc_root;
     make_path($target_dir) if !-d $target_dir;
 
-    my $filename = "thirtybees-v$ver.zip";
+    my $filename = "thirtybees-v$ver-php8.2.zip";
     my $download_url = "https://github.com/thirtybees/thirtybees/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/tb-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("thirtybees");
+    my $tmp_file = "$tmp_base/tb-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/tb-extract-$dom";
+    my $tmp_extract = "$tmp_base/tb-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

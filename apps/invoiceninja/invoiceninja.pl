@@ -96,6 +96,10 @@ sub script_invoiceninja_check
     if (!$d->{'mysql'}) {
         return "Invoice Ninja requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.2", "bcmath", "gd", "mbstring", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -130,7 +134,8 @@ sub script_invoiceninja_install
     my $url = ($ver eq 'latest')
         ? "https://download.invoiceninja.com/invoiceninja.tar"
         : "https://github.com/invoiceninja/invoiceninja/releases/download/v$ver/invoiceninja.tar";
-    my $tmp_file = "/tmp/ninja-$dom-invoiceninja.tar";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("invoiceninja");
+    my $tmp_file = "$tmp_base/ninja-$dom-invoiceninja.tar";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -165,6 +170,7 @@ sub script_invoiceninja_install
         $content =~ s|^DB_USERNAME=.*|DB_USERNAME=$dbuser|m;
         $content =~ s|^DB_PASSWORD=.*|DB_PASSWORD=$dbpass|m;
         VirtualminWebApps::ProxyHelper::write_file_contents($env_file, $content);
+        VirtualminWebApps::Common::secure_file_permissions($env_file, 0600);
     }
 
     my $php_bin = `which php 2>/dev/null`;

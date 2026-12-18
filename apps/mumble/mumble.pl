@@ -50,7 +50,7 @@ sub script_mumble_site
 
 sub script_mumble_versions
 {
-    return ( "1.5.634" );
+    return ( "1.5.939" );
 }
 
 sub script_mumble_release
@@ -119,12 +119,16 @@ sub script_mumble_install
     my $super_pass = VirtualminWebApps::Common::random_password(16);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/mumble.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "MUMBLE_SUPERUSER_PASSWORD=$super_pass\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'       => $user,
         'APP_DIR'    => $app_dir,
         'DATA_DIR'   => $data_dir,
         'PORT'       => $port,
-        'SUPER_PASS' => $super_pass,
+        'ENV_FILE'   => $env_file,
         'VERSION'    => "v$version",
         'URL'        => "https://$dom",
         'ENGINE'     => $engine,
@@ -140,6 +144,18 @@ sub script_mumble_install
     }
 
     return (1, "Mumble Voice Server (Murmur) v$version successfully installed on port $port. SuperUser password generated.");
+}
+
+
+sub script_mumble_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "mumble-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "mumble");
+    return 1;
 }
 
 1;

@@ -50,7 +50,7 @@ sub script_filebrowser_site
 
 sub script_filebrowser_versions
 {
-    return ( "2.30.0", "2.29.0" );
+    return ( "2.63.23", "2.30.0" );
 }
 
 sub script_filebrowser_release
@@ -129,7 +129,8 @@ sub script_filebrowser_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "linux-$arch-filebrowser.tar.gz";
     my $download_url = "https://github.com/filebrowser/filebrowser/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/fb-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("filebrowser");
+    my $tmp_file = "$tmp_base/fb-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 120);
     return (0, "Download failed: $err") if !$ok;

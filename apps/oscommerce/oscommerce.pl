@@ -125,8 +125,9 @@ sub script_oscommerce_install
     make_path($target_dir) if !-d $target_dir;
 
     my $url = "https://github.com/osCommerce/osCommerce-V4/archive/refs/heads/master.zip";
-    my $tmp_file = "/tmp/oscommerce-$dom.zip";
-    my $tmp_unpack = "/tmp/oscommerce-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("oscommerce");
+    my $tmp_file = "$tmp_base/oscommerce-$dom.zip";
+    my $tmp_unpack = "$tmp_base/oscommerce-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

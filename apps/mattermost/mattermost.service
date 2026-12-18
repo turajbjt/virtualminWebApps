@@ -18,5 +18,11 @@ Environment=MM_SQLSETTINGS_DRIVERNAME=mysql
 Environment=MM_SQLSETTINGS_DATASOURCE=${MM_DATASOURCE}
 Environment=MM_FILESETTINGS_DIRECTORY=${VIRTUALMIN_HOME}/mattermost/data
 
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
 [Install]
 WantedBy=multi-user.target

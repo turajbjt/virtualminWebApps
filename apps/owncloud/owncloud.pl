@@ -47,7 +47,7 @@ sub script_owncloud_site
 
 sub script_owncloud_versions
 {
-    return ( "10.13.4", "latest" );
+    return ( "10.15.0", "latest" );
 }
 
 sub script_owncloud_release
@@ -127,8 +127,8 @@ sub script_owncloud_check
 sub script_owncloud_files
 {
     my ($d, $ver, $opts) = @_;
-    my $filename = ($ver eq 'latest') ? "owncloud-complete-latest.zip" : "owncloud-$ver.zip";
-    my $url = "https://download.owncloud.com/community/$filename";
+    my $filename = ($ver eq 'latest') ? "owncloud-complete-latest.tar.bz2" : "owncloud-$ver.zip";
+    my $url = "https://download.owncloud.com/server/stable/$filename";
 
     return (
         {
@@ -153,14 +153,15 @@ sub script_owncloud_install
     make_path($data_dir) if !-d $data_dir;
     VirtualminWebApps::Common::set_ownership_recursive($data_dir, $user, $group);
 
-    my $filename = ($ver eq 'latest') ? "owncloud-complete-latest.zip" : "owncloud-$ver.zip";
-    my $download_url = "https://download.owncloud.com/community/$filename";
-    my $tmp_file = "/tmp/oc-$dom-$filename";
+    my $filename = ($ver eq 'latest') ? "owncloud-complete-latest.tar.bz2" : "owncloud-$ver.zip";
+    my $download_url = "https://download.owncloud.com/server/stable/$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("owncloud");
+    my $tmp_file = "$tmp_base/oc-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/oc-extract-$dom";
+    my $tmp_extract = "$tmp_base/oc-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

@@ -50,7 +50,7 @@ sub script_stump_site
 
 sub script_stump_versions
 {
-    return ( "0.0.9" );
+    return ( "0.1.16" );
 }
 
 sub script_stump_release
@@ -144,6 +144,18 @@ sub script_stump_install
     }
 
     return (1, "Stump v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_stump_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "stump-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "stump");
+    return 1;
 }
 
 1;

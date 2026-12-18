@@ -50,7 +50,7 @@ sub script_changedetection_site
 
 sub script_changedetection_versions
 {
-    return ( "0.47.06" );
+    return ( "0.71.4" );
 }
 
 sub script_changedetection_release
@@ -141,6 +141,18 @@ sub script_changedetection_install
     }
 
     return (1, "Changedetection.io v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_changedetection_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "changedetection-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "changedetection");
+    return 1;
 }
 
 1;

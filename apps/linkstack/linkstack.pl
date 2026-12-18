@@ -124,8 +124,9 @@ sub script_linkstack_install
 
     my $filename = "linkstack-$ver.zip";
     my $url = "https://github.com/LinkStackOrg/LinkStack/releases/download/v$ver/linkstack.zip";
-    my $tmp_file = "/tmp/linkstack-$dom-$filename";
-    my $tmp_unpack = "/tmp/linkstack-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("linkstack");
+    my $tmp_file = "$tmp_base/linkstack-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/linkstack-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

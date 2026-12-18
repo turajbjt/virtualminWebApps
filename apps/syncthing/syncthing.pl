@@ -129,8 +129,9 @@ sub script_syncthing_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "syncthing-linux-$arch-v$ver.tar.gz";
     my $download_url = "https://github.com/syncthing/syncthing/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/syncthing-$dom-$filename";
-    my $tmp_unpack = "/tmp/syncthing-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("syncthing");
+    my $tmp_file = "$tmp_base/syncthing-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/syncthing-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 180);
     return (0, "Download failed: $err") if !$ok;

@@ -47,7 +47,7 @@ sub script_adminer_site
 
 sub script_adminer_versions
 {
-    return ( "4.8.1" );
+    return ( "6.3.3", "4.8.1" );
 }
 
 sub script_adminer_release

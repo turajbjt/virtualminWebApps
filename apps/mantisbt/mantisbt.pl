@@ -127,8 +127,9 @@ sub script_mantisbt_install
 
     my $filename = "mantisbt-$ver.tar.gz";
     my $url = "https://downloads.sourceforge.net/project/mantisbt/mantis-stable/$ver/$filename";
-    my $tmp_file = "/tmp/mantisbt-$dom-$filename";
-    my $tmp_unpack = "/tmp/mantisbt-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("mantisbt");
+    my $tmp_file = "$tmp_base/mantisbt-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/mantisbt-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

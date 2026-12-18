@@ -50,7 +50,7 @@ sub script_meilisearch_site
 
 sub script_meilisearch_versions
 {
-    return ( "1.12.0" );
+    return ( "1.60.2" );
 }
 
 sub script_meilisearch_release
@@ -119,14 +119,19 @@ sub script_meilisearch_install
 
     # If binary exists locally or downloaded
     my $bin_path = "$app_dir/meilisearch";
-    if (!-x $bin_path && VirtualminWebApps::Common::has_command('curl')) {
-        my $arch = `uname -m` =~ /aarch64|arm64/ ? "linux-aarch64" : "linux-amd64";
+    if (!-x $bin_path && (VirtualminWebApps::Common::has_command('curl') || VirtualminWebApps::Common::has_command('wget'))) {
+        my $arch = VirtualminWebApps::Common::get_arch() eq 'arm64' ? "linux-aarch64" : "linux-amd64";
         my $url = "https://github.com/meilisearch/meilisearch/releases/download/v$version/meilisearch-$arch";
-        system("curl -sSL -o $bin_path $url && chmod 0755 $bin_path");
+        my ($dok) = VirtualminWebApps::Common::download_url($url, $bin_path, 300);
+        chmod(0755, $bin_path) if $dok && -f $bin_path;
     }
 
     my $use_container = (!-x $bin_path && (VirtualminWebApps::Common::has_command('podman') || VirtualminWebApps::Common::has_command('docker'))) ? 1 : 0;
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+
+    my $env_file = "$app_dir/meilisearch.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "MEILI_MASTER_KEY=$master_key\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
 
     my %subs = (
         'USER'          => $user,
@@ -134,7 +139,7 @@ sub script_meilisearch_install
         'DATA_DIR'      => $data_dir,
         'BIN_PATH'      => $bin_path,
         'PORT'          => $port,
-        'MASTER_KEY'    => $master_key,
+        'ENV_FILE'      => $env_file,
         'VERSION'       => $version,
         'ENGINE'        => $engine,
         'USE_CONTAINER' => $use_container,
@@ -157,6 +162,18 @@ sub script_meilisearch_install
     }
 
     return (1, "Meilisearch v$version successfully installed and reverse proxied on port $port. Master Key generated.");
+}
+
+
+sub script_meilisearch_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "meilisearch-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "meilisearch");
+    return 1;
 }
 
 1;

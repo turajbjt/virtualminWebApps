@@ -131,8 +131,9 @@ sub script_mybb_install
     $tag =~ s/\.//g;
     my $filename = "mybb_$tag.zip";
     my $url = "https://github.com/mybb/mybb/releases/download/mybb_$tag/$filename";
-    my $tmp_file = "/tmp/mybb-$dom-$filename";
-    my $tmp_unpack = "/tmp/mybb-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("mybb");
+    my $tmp_file = "$tmp_base/mybb-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/mybb-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -166,7 +167,7 @@ sub script_mybb_install
     for my $f ("inc/config.php", "inc/settings.php") {
         my $p = "$target_dir/$f";
         if (-f $p) {
-            chmod(0666, $p);
+            chmod(0640, $p);
         }
     }
 

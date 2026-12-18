@@ -124,8 +124,9 @@ sub script_shaarli_install
 
     my $filename = "shaarli-v$ver-full.zip";
     my $url = "https://github.com/shaarli/Shaarli/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/shaarli-$dom-$filename";
-    my $tmp_unpack = "/tmp/shaarli-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("shaarli");
+    my $tmp_file = "$tmp_base/shaarli-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/shaarli-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -149,7 +150,7 @@ sub script_shaarli_install
     for my $sub ("data", "cache", "pagecache") {
         my $sub_dir = "$target_dir/$sub";
         make_path($sub_dir) if !-d $sub_dir;
-        chmod(0777, $sub_dir);
+        chmod(0770, $sub_dir);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

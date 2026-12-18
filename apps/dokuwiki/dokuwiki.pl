@@ -124,8 +124,9 @@ sub script_dokuwiki_install
 
     my $filename = "dokuwiki-$ver.tgz";
     my $url = "https://github.com/dokuwiki/dokuwiki/releases/download/release-$ver/$filename";
-    my $tmp_file = "/tmp/dokuwiki-$dom-$filename";
-    my $tmp_unpack = "/tmp/dokuwiki-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("dokuwiki");
+    my $tmp_file = "$tmp_base/dokuwiki-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/dokuwiki-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

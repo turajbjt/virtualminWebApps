@@ -8,7 +8,7 @@
 # Licensed under the GNU General Public License v3.0 (GPLv3).
 #
 
-set -e
+set -euo pipefail
 
 # Formatting colors
 RED='\033[0;31m'
@@ -38,24 +38,36 @@ fi
 
 echo -e "${CYAN}[*] Checking prerequisites...${NC}"
 
-# Check for perl
-if ! command -v perl >/dev/null 2>&1; then
-    echo -e "${YELLOW}[!] Perl is not installed. Installing perl...${NC}"
+# Check for required prerequisites independently (perl, git, curl, tar)
+MISSING_PKGS=()
+for cmd in perl git curl tar; do
+    if ! command -v "${cmd}" >/dev/null 2>&1; then
+        MISSING_PKGS+=("${cmd}")
+    fi
+done
+
+if [[ ${#MISSING_PKGS[@]} -gt 0 ]]; then
+    echo -e "${YELLOW}[!] Installing missing prerequisites: ${MISSING_PKGS[*]}...${NC}"
     if command -v apt-get >/dev/null 2>&1; then
-        apt-get update -qq && apt-get install -y -qq perl git curl tar
+        apt-get update -qq && apt-get install -y -qq "${MISSING_PKGS[@]}"
     elif command -v dnf >/dev/null 2>&1; then
-        dnf install -y perl git curl tar
+        dnf install -y "${MISSING_PKGS[@]}"
     elif command -v yum >/dev/null 2>&1; then
-        yum install -y perl git curl tar
+        yum install -y "${MISSING_PKGS[@]}"
+    else
+        echo -e "${RED}[ERROR] Could not install missing packages (${MISSING_PKGS[*]}): no supported package manager found.${NC}"
+        exit 1
     fi
 fi
 
 # Clone or update repository
 if [[ -d "${TARGET_DIR}/.git" ]]; then
     echo -e "${CYAN}[*] Updating existing installation in ${TARGET_DIR}...${NC}"
-    git -C "${TARGET_DIR}" pull --rebase || true
+    git -C "${TARGET_DIR}" pull --ff-only || git -C "${TARGET_DIR}" pull --rebase
 elif [[ -d "${TARGET_DIR}" ]]; then
-    echo -e "${YELLOW}[*] Directory ${TARGET_DIR} exists without git. Reinstalling...${NC}"
+    local_backup="${TARGET_DIR}.bak.$(date +%Y%m%d%H%M%S)"
+    echo -e "${YELLOW}[*] Directory ${TARGET_DIR} exists without git. Backing up to ${local_backup} and cloning fresh...${NC}"
+    mv "${TARGET_DIR}" "${local_backup}"
     git clone --depth 1 "${REPO_URL}" "${TARGET_DIR}"
 else
     echo -e "${CYAN}[*] Cloning Virtualmin Web Apps Suite into ${TARGET_DIR}...${NC}"

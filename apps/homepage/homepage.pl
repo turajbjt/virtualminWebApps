@@ -50,7 +50,7 @@ sub script_homepage_site
 
 sub script_homepage_versions
 {
-    return ( "0.10.9" );
+    return ( "2.10.0" );
 }
 
 sub script_homepage_release
@@ -127,7 +127,7 @@ sub script_homepage_install
     my $exec_start = "/usr/bin/$runtime run --rm --name $service_name " .
                      "-p 127.0.0.1:$port:3000 " .
                      "-v $config_dir:/app/config:Z " .
-                     "ghcr.io/gethomepage/homepage:latest";
+                     "ghcr.io/gethomepage/homepage:v$ver";
 
     my $service_content = <<"EOF";
 [Unit]

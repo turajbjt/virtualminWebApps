@@ -50,7 +50,7 @@ sub script_forgejo_site
 
 sub script_forgejo_versions
 {
-    return ( "17.0.1", "9.0.0" );
+    return ( "17.0.4", "17.0.1" );
 }
 
 sub script_forgejo_release
@@ -117,7 +117,7 @@ sub script_forgejo_files
     my ($d, $ver, $opts) = @_;
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "forgejo-$ver-linux-$arch";
-    my $url = "https://code.forgejo.org/forgejo/releases/download/v$ver/$filename";
+    my $url = "https://codeberg.org/forgejo/forgejo/releases/download/v$ver/$filename";
 
     return (
         {
@@ -144,7 +144,7 @@ sub script_forgejo_install
 
     my $arch = VirtualminWebApps::Common::get_arch();
     my $bin_name = "forgejo-$ver-linux-$arch";
-    my $download_url = "https://code.forgejo.org/forgejo/releases/download/v$ver/$bin_name";
+    my $download_url = "https://codeberg.org/forgejo/forgejo/releases/download/v$ver/$bin_name";
     my $dest_bin = "$install_dir/forgejo";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $dest_bin, 300);
@@ -270,7 +270,7 @@ sub script_forgejo_upgrade
 
     my $arch = VirtualminWebApps::Common::get_arch();
     my $bin_name = "forgejo-$ver-linux-$arch";
-    my $download_url = "https://code.forgejo.org/forgejo/releases/download/v$ver/$bin_name";
+    my $download_url = "https://codeberg.org/forgejo/forgejo/releases/download/v$ver/$bin_name";
     my $dest_bin = "$install_dir/forgejo";
 
     VirtualminWebApps::Common::download_url($download_url, $dest_bin, 300);

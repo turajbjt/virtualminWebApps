@@ -9,7 +9,7 @@ unshift @INC, "$base_dir/lib";
 require "Common.pl";
 require "ProxyHelper.pl";
 
-plan tests => 9;
+plan tests => 15;
 
 # 1. strip_block testing
 my $initial_conf = <<"EOF";
@@ -60,3 +60,32 @@ is($mode_nginx, "nginx", "detect_webserver detects nginx proxy_pass_mode");
     path        => '/',
 );
 ok(!$ok && $err =~ /Invalid reverse proxy target port/, "add_reverse_proxy alias parses named arguments correctly");
+
+# 6. Apache/Nginx config directive injection defense in path
+($ok, $err) = VirtualminWebApps::ProxyHelper::setup_reverse_proxy(
+    { 'dom' => 'example.com' }, "testapp", 8080, 0, "/app; proxy_pass http://evil; #"
+);
+ok(!$ok && $err =~ /Insecure path rejected/, "setup_reverse_proxy rejects Nginx/Apache directive injection in path");
+
+($ok, $err) = VirtualminWebApps::ProxyHelper::setup_reverse_proxy(
+    { 'dom' => 'example.com' }, "testapp", 8080, 0, "/app/../secret"
+);
+ok(!$ok && $err =~ /Insecure path rejected/, "setup_reverse_proxy rejects path traversal in proxy path");
+
+# 7. setup_proxy_pass SSRF defense (loopback-only enforcement)
+($ok, $err) = VirtualminWebApps::ProxyHelper::setup_proxy_pass(
+    { 'dom' => 'example.com' }, "http://169.254.169.254:80/", { websocket => 1 }
+);
+ok(!$ok && $err =~ /loopback/, "setup_proxy_pass rejects non-loopback SSRF target");
+
+($ok, $err) = VirtualminWebApps::ProxyHelper::setup_proxy_pass(
+    { 'dom' => 'example.com' }, "http://127.0.0.1:99999/", { websocket => 1 }
+);
+ok(!$ok && $err =~ /Invalid reverse proxy target port/, "setup_proxy_pass validates extracted port bounds");
+
+# 8. Domain path traversal defense in config file discovery
+my $bad_apache = VirtualminWebApps::ProxyHelper::get_apache_conf_file({ 'dom' => '../../etc/passwd' });
+ok(!defined($bad_apache), "get_apache_conf_file rejects domain path traversal");
+
+my $bad_nginx = VirtualminWebApps::ProxyHelper::get_nginx_conf_file({ 'dom' => '../../etc/passwd' });
+ok(!defined($bad_nginx), "get_nginx_conf_file rejects domain path traversal");

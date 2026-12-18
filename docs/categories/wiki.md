@@ -12,7 +12,7 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **BookStack** | `24.05.4` | `3` | Laravel / PHP / MariaDB + Automated Migrations | [App Readme](../../apps/bookstack/README.md) |
+| **BookStack** | `26.12.1` | `3` | Laravel / PHP / MariaDB + Automated Migrations | [App Readme](../../apps/bookstack/README.md) |
 | **DokuWiki** | `2026-07-14c` | `3` | Standards-Compliant Flat-File Wiki (Zero Database) | [App Readme](../../apps/dokuwiki/README.md) |
 | **MediaWiki** | `1.42.3` | `3` | PHP / MariaDB + Automated CLI Installer (Pro Equivalent) | [App Readme](../../apps/mediawiki/README.md) |
 | **Wiki.js** | `2.5.303` | `1` | Modern Documentation & Wiki Platform (Container Daemon) | [App Readme](../../apps/wikijs/README.md) |
@@ -24,7 +24,7 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 ### BookStack
 
 * **Category**: Wiki
-* **Version**: `24.05.4` | **Build**: `3`
+* **Version**: `26.12.1` | **Build**: `3`
 * **Upstream**: [https://www.bookstackapp.com](https://www.bookstackapp.com)
 * **Architecture**: Laravel PHP with MariaDB.
 * **Installation**: Automated `.env` configuration, `artisan key:generate`, and database migration execution.

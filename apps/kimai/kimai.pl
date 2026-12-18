@@ -47,7 +47,7 @@ sub script_kimai_site
 
 sub script_kimai_versions
 {
-    return ( "2.34.0", "latest" );
+    return ( "2.76.0", "latest" );
 }
 
 sub script_kimai_release
@@ -118,7 +118,7 @@ sub script_kimai_files
 {
     my ($d, $ver, $opts) = @_;
     my $tag = ($ver eq 'latest') ? "2.34.0" : $ver;
-    my $url = "https://github.com/kimai/kimai/releases/download/$tag/kimai.zip";
+    my $url = "https://github.com/kimai/kimai/archive/refs/tags/$tag.zip";
 
     return (
         {
@@ -140,8 +140,9 @@ sub script_kimai_install
     make_path($target_dir) if !-d $target_dir;
 
     my $tag = ($ver eq 'latest') ? "2.34.0" : $ver;
-    my $url = "https://github.com/kimai/kimai/releases/download/$tag/kimai.zip";
-    my $tmp_file = "/tmp/kimai-$dom-$tag.zip";
+    my $url = "https://github.com/kimai/kimai/archive/refs/tags/$tag.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("kimai");
+    my $tmp_file = "$tmp_base/kimai-$dom-$tag.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

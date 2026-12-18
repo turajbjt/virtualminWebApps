@@ -50,7 +50,7 @@ sub script_miniflux_site
 
 sub script_miniflux_versions
 {
-    return ( "2.3.5" );
+    return ( "2.3.6", "2.3.5" );
 }
 
 sub script_miniflux_release

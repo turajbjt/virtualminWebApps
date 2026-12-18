@@ -47,7 +47,7 @@ sub script_shlink_site
 
 sub script_shlink_versions
 {
-    return ( "4.2.1" );
+    return ( "5.2.0" );
 }
 
 sub script_shlink_release
@@ -103,6 +103,10 @@ sub script_shlink_check
     if (!$d->{'mysql'}) {
         return "Shlink requires MySQL/MariaDB to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.4", "intl", "pdo_mysql", "curl");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -110,11 +114,12 @@ sub script_shlink_check
 sub script_shlink_files
 {
     my ($d, $ver, $opts) = @_;
-    my $tag = ($ver eq 'latest') ? "4.2.1" : $ver;
+    my $tag = ($ver eq 'latest') ? "5.2.0" : $ver;
+    my $filename = "shlink${tag}_php8.4_dist.zip";
     return (
         {
-            'name' => "shlink-$tag.dist.zip",
-            'url'  => "https://github.com/shlinkio/shlink/releases/download/v$tag/shlink-$tag.dist.zip"
+            'name' => $filename,
+            'url'  => "https://github.com/shlinkio/shlink/releases/download/v$tag/$filename"
         }
     );
 }
@@ -133,23 +138,34 @@ sub script_shlink_install
 
     make_path($target_dir, { mode => 0755 });
 
-    my $archive = "/tmp/shlink-$version.dist.zip";
-    my $url = "https://github.com/shlinkio/shlink/releases/download/v$version/shlink-$version.dist.zip";
+    my $tag = ($version eq 'latest') ? "5.2.0" : $version;
+    my $filename = "shlink${tag}_php8.4_dist.zip";
+    my $url = "https://github.com/shlinkio/shlink/releases/download/v$tag/$filename";
+    my $tmp_dir = VirtualminWebApps::Common::create_secure_temp_dir("shlink");
+    my $archive = "$tmp_dir/$filename";
 
-    if (VirtualminWebApps::Common::has_command('curl')) {
-        system("curl -sSL -o $archive $url");
-    } elsif (VirtualminWebApps::Common::has_command('wget')) {
-        system("wget -q -O $archive $url");
-    }
+    my ($dok, $derr) = VirtualminWebApps::Common::download_url($url, $archive, 300);
+    return (0, "Download failed: $derr") if !$dok;
 
-    if (-f $archive && VirtualminWebApps::Common::has_command('unzip')) {
-        system("unzip -q -o $archive -d $target_dir");
-        unlink $archive;
-    }
+    my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($archive, $target_dir);
+    return (0, "Extraction failed: $eerr") if !$eok;
 
     VirtualminWebApps::Common::set_domain_ownership($d, $target_dir);
 
     return (1, "Shlink URL Shortener v$version successfully installed to $target_dir.");
+}
+
+
+sub script_shlink_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $doc_root = $d->{'public_html'} || "$d->{'home'}/public_html";
+    my $target_dir = $opts->{'dir'} ? "$doc_root/$opts->{'dir'}" : $doc_root;
+
+    if ($opts->{'dir'} && -d $target_dir) {
+        remove_tree($target_dir);
+    }
+    return 1;
 }
 
 1;

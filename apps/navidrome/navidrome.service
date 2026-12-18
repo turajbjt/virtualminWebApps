@@ -14,5 +14,11 @@ Environment=ND_SCANINTERVAL=10m
 Environment=ND_LOGLEVEL=info
 LimitNOFILE=65536
 
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
 [Install]
 WantedBy=multi-user.target

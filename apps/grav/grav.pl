@@ -47,7 +47,7 @@ sub script_grav_site
 
 sub script_grav_versions
 {
-    return ( "2.2.30" );
+    return ( "2.2.47", "2.2.30" );
 }
 
 sub script_grav_release
@@ -124,8 +124,9 @@ sub script_grav_install
 
     my $filename = "grav-admin-v$ver.zip";
     my $url = "https://github.com/getgrav/grav/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/grav-$dom-$filename";
-    my $tmp_unpack = "/tmp/grav-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("grav");
+    my $tmp_file = "$tmp_base/grav-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/grav-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -148,7 +149,7 @@ sub script_grav_install
     for my $sub ("cache", "logs", "images", "user", "backup") {
         my $p = "$target_dir/$sub";
         make_path($p) if !-d $p;
-        chmod(0777, $p);
+        chmod(0770, $p);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

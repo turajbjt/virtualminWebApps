@@ -50,7 +50,7 @@ sub script_hedgedoc_site
 
 sub script_hedgedoc_versions
 {
-    return ( "1.9.9" );
+    return ( "1.12.3" );
 }
 
 sub script_hedgedoc_release
@@ -116,12 +116,17 @@ sub script_hedgedoc_install
     my $session_secret = VirtualminWebApps::Common::random_password(32);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/hedgedoc.env";
+    my $env_body = "CMD_DOMAIN=https://$dom\nCMD_SESSION_SECRET=$session_secret\nCMD_DB_URL=sqlite:///hedgedoc/uploads/hedgedoc.sqlite\n";
+    VirtualminWebApps::Common::write_file_contents($env_file, $env_body, 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'           => $user,
         'APP_DIR'        => $app_dir,
         'UPLOADS_DIR'    => $uploads_dir,
         'PORT'           => $port,
-        'SESSION_SECRET' => $session_secret,
+        'ENV_FILE'       => $env_file,
         'VERSION'        => $version,
         'URL'            => "https://$dom",
         'ENGINE'         => $engine,
@@ -145,6 +150,18 @@ sub script_hedgedoc_install
     }
 
     return (1, "HedgeDoc v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_hedgedoc_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "hedgedoc-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "hedgedoc");
+    return 1;
 }
 
 1;

@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Shell & Script Linting
@@ -35,9 +38,9 @@ jobs:
           perl -v
           prove --version
 
-      - name: Synchronize script symlinks
+      - name: Synchronize local script symlinks
         run: |
-          ./setup.sh update
+          ./setup.sh install
 
       - name: Run System and Repository Diagnostics
         run: |

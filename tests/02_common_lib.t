@@ -4,11 +4,13 @@ use warnings;
 use Test::More;
 use File::Basename;
 
+use File::Temp qw(tempfile tempdir);
+
 my $base_dir = dirname(__FILE__) . "/..";
 unshift @INC, "$base_dir/lib";
 require "Common.pl";
 
-plan tests => 38;
+plan tests => 56;
 
 # 1. Test URL scheme validation in download_url
 {
@@ -17,6 +19,9 @@ plan tests => 38;
 
     ($ok, $err) = VirtualminWebApps::Common::download_url("ftp://example.com/file.tar.gz", "/tmp/test_download");
     ok(!$ok && $err =~ /Insecure URL scheme/, "download_url rejects ftp:// scheme");
+
+    ($ok, $err) = VirtualminWebApps::Common::download_url("http://example.com/file.tar.gz", "/tmp/test_download");
+    ok(!$ok && $err =~ /Insecure URL scheme/, "download_url rejects plaintext http:// by default");
 }
 
 # 2. Test sanitize_path (PCI DSS Req 6.5.8 - Path Traversal Prevention)
@@ -140,4 +145,67 @@ plan tests => 38;
     ok(VirtualminWebApps::Common::has_command("perl"), "has_command detects 'perl'");
     ok(!VirtualminWebApps::Common::has_command("nonexistent_command_xyz_123"), "has_command fails on invalid command");
     ok(!VirtualminWebApps::Common::has_command("perl; reboot"), "has_command rejects command injection attempt");
+    ok(!VirtualminWebApps::Common::has_command("-a"), "has_command rejects leading-hyphen option injection");
+}
+
+# 9. Test Perl trailing-newline bypass defense (\z anchors)
+{
+    my ($ok, $err) = VirtualminWebApps::Common::validate_port("8080\n", 1024, 65535);
+    ok(!$ok, "validate_port rejects trailing newline bypass");
+
+    ($ok, $err) = VirtualminWebApps::Common::validate_domain("example.com\n");
+    ok(!$ok, "validate_domain rejects trailing newline bypass");
+
+    ($ok, $err) = VirtualminWebApps::Common::validate_identifier("valid_db\n");
+    ok(!$ok, "validate_identifier rejects trailing newline bypass");
+
+    my ($clean, $perr) = VirtualminWebApps::Common::sanitize_path("blog\n", 1);
+    ok(!defined($clean) && $perr, "sanitize_path rejects trailing newline");
+}
+
+# 10. Test random_password (shell/env/URL safe alphanumeric)
+{
+    my $pw = VirtualminWebApps::Common::random_password(24);
+    is(length($pw), 24, "random_password produces exact requested length");
+    ok($pw =~ /^[A-Za-z0-9]{24}\z/, "random_password produces shell/env-safe alphanumeric output");
+}
+
+# 11. Test write_file_contents, secure_file_permissions, and verify_checksum
+{
+    my $tdir = VirtualminWebApps::Common::create_secure_temp_dir("test_common");
+    ok(-d $tdir, "create_secure_temp_dir creates isolated temp dir");
+
+    my $tfile = "$tdir/secret.conf";
+    my ($wok, $werr) = VirtualminWebApps::Common::write_file_contents($tfile, "hello world\n", 0600);
+    ok($wok && !$werr, "write_file_contents writes file with mode 0600");
+
+    my $mode = (stat($tfile))[2] & 07777;
+    is(sprintf("%04o", $mode), "0600", "write_file_contents enforces 0600 file permissions");
+
+    # Known SHA-256 of "hello world\n"
+    my $good_sha = "a948904f2f0f479b8f8197694b30184b0d2ed1c1cd2a1ec0fb85d299a192a447";
+    my ($cok, $cerr) = VirtualminWebApps::Common::verify_checksum($tfile, $good_sha);
+    ok($cok && !$cerr, "verify_checksum accepts matching SHA-256 digest");
+
+    my ($bok, $berr) = VirtualminWebApps::Common::verify_checksum($tfile, "0" x 64);
+    ok(!$bok && $berr =~ /mismatch/, "verify_checksum rejects mismatched SHA-256 digest");
+
+    ($bok, $berr) = VirtualminWebApps::Common::verify_checksum($tfile, "not-a-sha");
+    ok(!$bok && $berr =~ /64-character/, "verify_checksum rejects malformed checksum input");
+
+    # Symlink rejection
+    my $link = "$tdir/evil_link";
+    symlink($tfile, $link);
+    my ($sok, $serr) = VirtualminWebApps::Common::secure_file_permissions($link, 0600);
+    ok(!$sok && $serr =~ /symlink/, "secure_file_permissions refuses symlink targets");
+
+    my ($lwok, $lwerr) = VirtualminWebApps::Common::write_file_contents($link, "x");
+    ok(!$lwok && $lwerr =~ /symlink/, "write_file_contents refuses symlink targets");
+}
+
+# 12. Test check_php_version helper contract
+{
+    my ($pok, $perr) = VirtualminWebApps::Common::check_php_version("99.99");
+    ok(!$pok && defined($perr), "check_php_version rejects impossibly high PHP version requirement");
+    ok(VirtualminWebApps::Common->can('check_php_version'), "check_php_version helper is exported in Common.pl");
 }

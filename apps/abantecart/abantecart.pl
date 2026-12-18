@@ -47,7 +47,7 @@ sub script_abantecart_site
 
 sub script_abantecart_versions
 {
-    return ( "1.4.1", "1.3.4" );
+    return ( "1.4.4", "1.4.1" );
 }
 
 sub script_abantecart_release
@@ -149,12 +149,13 @@ sub script_abantecart_install
 
     my $filename = "abantecart-$ver.zip";
     my $download_url = "https://github.com/abantecart/abantecart-src/archive/refs/tags/$ver.zip";
-    my $tmp_file = "/tmp/ac-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("abantecart");
+    my $tmp_file = "$tmp_base/ac-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/ac-extract-$dom";
+    my $tmp_extract = "$tmp_base/ac-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

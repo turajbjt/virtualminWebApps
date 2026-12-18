@@ -14,5 +14,11 @@ RestartSec=5s
 Environment=USER=%%USER%% HOME=%%HOME%% FORGEJO_WORK_DIR=%%WORK_DIR%%
 LimitNOFILE=65535
 
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
 [Install]
 WantedBy=multi-user.target

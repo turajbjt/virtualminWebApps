@@ -50,7 +50,7 @@ sub script_calibre_web_site
 
 sub script_calibre_web_versions
 {
-    return ( "0.6.24" );
+    return ( "0.6.28" );
 }
 
 sub script_calibre_web_release
@@ -130,7 +130,7 @@ sub script_calibre_web_install
                      "-v $config_dir:/config:Z " .
                      "-v $books_dir:/books:Z " .
                      "-e DOCKER_MODS=linuxserver/mods:universal-calibre " .
-                     "docker.io/linuxserver/calibre-web:latest";
+                     "docker.io/linuxserver/calibre-web:$ver";
 
     my $service_content = <<"EOF";
 [Unit]

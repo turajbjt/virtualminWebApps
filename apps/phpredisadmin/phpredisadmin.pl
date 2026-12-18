@@ -47,7 +47,7 @@ sub script_phpredisadmin_site
 
 sub script_phpredisadmin_versions
 {
-    return ( "1.17.2", "latest" );
+    return ( "1.29.0", "1.17.2", "latest" );
 }
 
 sub script_phpredisadmin_release
@@ -123,8 +123,9 @@ sub script_phpredisadmin_install
     my $tag = ($ver eq 'latest') ? "v1.17.2" : "v$ver";
     my $filename = "phpredisadmin-$tag.tar.gz";
     my $url = "https://github.com/erikdubbelboer/phpRedisAdmin/archive/refs/tags/$tag.tar.gz";
-    my $tmp_file = "/tmp/phpredisadmin-$dom-$filename";
-    my $tmp_unpack = "/tmp/phpredisadmin-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("phpredisadmin");
+    my $tmp_file = "$tmp_base/phpredisadmin-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/phpredisadmin-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

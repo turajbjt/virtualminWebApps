@@ -50,7 +50,7 @@ sub script_borgmatic_site
 
 sub script_borgmatic_versions
 {
-    return ( "1.9.0" );
+    return ( "2.2.2" );
 }
 
 sub script_borgmatic_release
@@ -158,6 +158,18 @@ EOF
     }
 
     return (1, "Borgmatic v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_borgmatic_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "borgmatic-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "borgmatic");
+    return 1;
 }
 
 1;

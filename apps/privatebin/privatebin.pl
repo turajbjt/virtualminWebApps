@@ -124,8 +124,9 @@ sub script_privatebin_install
 
     my $filename = "PrivateBin-$ver.tar.gz";
     my $url = "https://github.com/PrivateBin/PrivateBin/archive/refs/tags/$ver.tar.gz";
-    my $tmp_file = "/tmp/privatebin-$dom-$filename";
-    my $tmp_unpack = "/tmp/privatebin-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("privatebin");
+    my $tmp_file = "$tmp_base/privatebin-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/privatebin-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -153,7 +154,7 @@ sub script_privatebin_install
     # Ensure writable data directory
     my $data_dir = "$target_dir/data";
     make_path($data_dir) if !-d $data_dir;
-    chmod(0777, $data_dir);
+    chmod(0770, $data_dir);
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);
 

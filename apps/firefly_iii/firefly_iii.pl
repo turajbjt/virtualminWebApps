@@ -96,6 +96,10 @@ sub script_firefly_iii_check
     if (!$d->{'mysql'}) {
         return "Firefly III requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.3", "bcmath", "intl", "mbstring", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -127,7 +131,8 @@ sub script_firefly_iii_install
 
     my $filename = "FireflyIII-v$ver.tar.gz";
     my $url = "https://github.com/firefly-iii/firefly-iii/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/firefly-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("firefly_iii");
+    my $tmp_file = "$tmp_base/firefly-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;
@@ -166,7 +171,7 @@ sub script_firefly_iii_install
     for my $sub ("storage", "storage/framework", "storage/logs", "bootstrap/cache") {
         my $p = "$target_dir/$sub";
         make_path($p) if !-d $p;
-        chmod(0777, $p);
+        chmod(0770, $p);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

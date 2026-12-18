@@ -47,7 +47,7 @@ sub script_espocrm_site
 
 sub script_espocrm_versions
 {
-    return ( "10.1.3" );
+    return ( "10.1.7", "10.1.3" );
 }
 
 sub script_espocrm_release
@@ -127,8 +127,9 @@ sub script_espocrm_install
 
     my $filename = "EspoCRM-$ver.zip";
     my $url = "https://github.com/espocrm/espocrm/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/espocrm-$dom-$filename";
-    my $tmp_unpack = "/tmp/espocrm-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("espocrm");
+    my $tmp_file = "$tmp_base/espocrm-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/espocrm-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 400);
     return (0, "Download failed: $err") if !$ok;

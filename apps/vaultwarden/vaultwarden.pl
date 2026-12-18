@@ -50,7 +50,7 @@ sub script_vaultwarden_site
 
 sub script_vaultwarden_versions
 {
-    return ( "1.32.7", "latest" );
+    return ( "1.37.5", "latest" );
 }
 
 sub script_vaultwarden_release

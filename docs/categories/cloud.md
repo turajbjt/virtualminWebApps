@@ -13,8 +13,8 @@ This classification includes **3 Applications** ready for 1-click deployment on 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
 | **MinIO** | `2024.11.07` | `1` | High-Performance S3 Compatible Object Storage (Go Binary + Systemd) | [App Readme](../../apps/minio/README.md) |
-| **Nextcloud** | `30.0.6` | `3` | PHP 8.1+ / MariaDB + `occ` CLI Automated Installer | [App Readme](../../apps/nextcloud/README.md) |
-| **ownCloud** | `10.13.4` | `3` | PHP / MariaDB + `occ` CLI Automated Installer | [App Readme](../../apps/owncloud/README.md) |
+| **Nextcloud** | `35.0.4` | `3` | PHP 8.1+ / MariaDB + `occ` CLI Automated Installer | [App Readme](../../apps/nextcloud/README.md) |
+| **ownCloud** | `10.15.0` | `3` | PHP / MariaDB + `occ` CLI Automated Installer | [App Readme](../../apps/owncloud/README.md) |
 
 ---
 
@@ -33,7 +33,7 @@ This classification includes **3 Applications** ready for 1-click deployment on 
 ### Nextcloud
 
 * **Category**: Cloud
-* **Version**: `30.0.6` | **Build**: `3`
+* **Version**: `35.0.4` | **Build**: `3`
 * **Upstream**: [https://nextcloud.com](https://nextcloud.com)
 * **Architecture**: Standard PHP 8.1+ with MariaDB/MySQL.
 * **Installation**: Automated via Nextcloud's `occ maintenance:install` CLI.
@@ -44,7 +44,7 @@ This classification includes **3 Applications** ready for 1-click deployment on 
 ### ownCloud
 
 * **Category**: Cloud
-* **Version**: `10.13.4` | **Build**: `3`
+* **Version**: `10.15.0` | **Build**: `3`
 * **Upstream**: [https://owncloud.com](https://owncloud.com)
 * **Architecture**: PHP with MariaDB/MySQL.
 * **Data Directory**: `/home/<domain>/owncloud-data` outside `public_html`.

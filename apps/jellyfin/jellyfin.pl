@@ -50,7 +50,7 @@ sub script_jellyfin_site
 
 sub script_jellyfin_versions
 {
-    return ( "10.9.11" );
+    return ( "12.4" );
 }
 
 sub script_jellyfin_release
@@ -148,6 +148,18 @@ sub script_jellyfin_install
     }
 
     return (1, "Jellyfin Media Server v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_jellyfin_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "jellyfin-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "jellyfin");
+    return 1;
 }
 
 1;

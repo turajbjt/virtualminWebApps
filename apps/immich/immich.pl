@@ -50,7 +50,7 @@ sub script_immich_site
 
 sub script_immich_versions
 {
-    return ( "1.121.0" );
+    return ( "4.0.0" );
 }
 
 sub script_immich_release
@@ -144,6 +144,18 @@ sub script_immich_install
     }
 
     return (1, "Immich v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_immich_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "immich-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "immich");
+    return 1;
 }
 
 1;

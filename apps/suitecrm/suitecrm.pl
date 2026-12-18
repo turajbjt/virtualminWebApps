@@ -47,7 +47,7 @@ sub script_suitecrm_site
 
 sub script_suitecrm_versions
 {
-    return ( "8.10.2", "8.9.3" );
+    return ( "8.10.4", "8.10.2" );
 }
 
 sub script_suitecrm_release
@@ -96,6 +96,10 @@ sub script_suitecrm_check
     if (!$d->{'mysql'}) {
         return "SuiteCRM requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.1", "intl", "mbstring", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -127,7 +131,8 @@ sub script_suitecrm_install
 
     my $filename = "SuiteCRM-$ver.zip";
     my $url = "https://github.com/SuiteCRM/SuiteCRM-Core/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/suitecrm-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("suitecrm");
+    my $tmp_file = "$tmp_base/suitecrm-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;

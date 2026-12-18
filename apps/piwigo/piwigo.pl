@@ -127,8 +127,9 @@ sub script_piwigo_install
 
     my $filename = "piwigo-$ver.zip";
     my $url = "https://piwigo.org/download/dlcounter.php?code=$ver";
-    my $tmp_file = "/tmp/piwigo-$dom-$filename";
-    my $tmp_unpack = "/tmp/piwigo-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("piwigo");
+    my $tmp_file = "$tmp_base/piwigo-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/piwigo-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

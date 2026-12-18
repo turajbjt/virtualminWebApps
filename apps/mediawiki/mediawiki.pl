@@ -154,7 +154,8 @@ sub script_mediawiki_install
     my $branch = "$major.$minor";
     my $filename = "mediawiki-$ver.tar.gz";
     my $download_url = "https://releases.wikimedia.org/mediawiki/$branch/$filename";
-    my $tmp_file = "/tmp/mw-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("mediawiki");
+    my $tmp_file = "$tmp_base/mw-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -163,6 +164,9 @@ sub script_mediawiki_install
     unlink($tmp_file);
     return (0, "Extraction failed: $eerr") if !$eok;
 
+    if (-f "$target_dir/LocalSettings.php") {
+        VirtualminWebApps::Common::secure_file_permissions("$target_dir/LocalSettings.php", 0600);
+    }
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);
 
     # Database parameters
@@ -204,6 +208,9 @@ sub script_mediawiki_install
         return (0, "MediaWiki CLI setup failed: $out");
     }
 
+    if (-f "$target_dir/LocalSettings.php") {
+        VirtualminWebApps::Common::secure_file_permissions("$target_dir/LocalSettings.php", 0600);
+    }
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);
 
     return (

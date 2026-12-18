@@ -130,7 +130,7 @@ sub script_pgadmin4_install
                      "-v $app_dir:/var/lib/pgadmin:Z " .
                      "-e PGADMIN_DEFAULT_EMAIL=$admin_email " .
                      "-e PGADMIN_DEFAULT_PASSWORD=$admin_pass " .
-                     "docker.io/dpage/pgadmin4:latest";
+                     "docker.io/dpage/pgadmin4:$ver";
 
     my $service_content = <<"EOF";
 [Unit]

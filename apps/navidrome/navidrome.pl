@@ -50,7 +50,7 @@ sub script_navidrome_site
 
 sub script_navidrome_versions
 {
-    return ( "0.64.2" );
+    return ( "0.65.0", "0.64.2" );
 }
 
 sub script_navidrome_release
@@ -148,7 +148,8 @@ sub script_navidrome_install
     my $bin_arch = ($arch eq "aarch64" || $arch eq "arm64") ? "arm64" : "amd64";
     my $filename = "navidrome_${ver}_linux_${bin_arch}.tar.gz";
     my $url = "https://github.com/navidrome/navidrome/releases/download/v${ver}/$filename";
-    my $tmp_file = "/tmp/navidrome-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("navidrome");
+    my $tmp_file = "$tmp_base/navidrome-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

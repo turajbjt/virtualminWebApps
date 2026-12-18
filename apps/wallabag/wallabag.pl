@@ -127,8 +127,9 @@ sub script_wallabag_install
 
     my $filename = "wallabag-$ver.tar.gz";
     my $url = "https://github.com/wallabag/wallabag/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/wallabag-$dom-$filename";
-    my $tmp_unpack = "/tmp/wallabag-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("wallabag");
+    my $tmp_file = "$tmp_base/wallabag-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/wallabag-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

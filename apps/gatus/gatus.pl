@@ -50,7 +50,7 @@ sub script_gatus_site
 
 sub script_gatus_versions
 {
-    return ( "5.13.1" );
+    return ( "5.38.0" );
 }
 
 sub script_gatus_release
@@ -133,10 +133,16 @@ EOF
     chmod 0600, $config_file;
 
     my $bin_path = "$app_dir/gatus";
-    if (!-x $bin_path && VirtualminWebApps::Common::has_command('curl')) {
-        my $arch = `uname -m` =~ /aarch64|arm64/ ? "linux-arm64" : "linux-amd64";
+    if (!-x $bin_path && (VirtualminWebApps::Common::has_command('curl') || VirtualminWebApps::Common::has_command('wget'))) {
+        my $arch = VirtualminWebApps::Common::get_arch() eq 'arm64' ? "linux-arm64" : "linux-amd64";
         my $tar_url = "https://github.com/TwiN/gatus/releases/download/v$version/gatus-$version-$arch.tar.gz";
-        system("curl -sSL $tar_url | tar -xz -C $app_dir && chmod 0755 $bin_path 2>/dev/null || true");
+        my $tmp_dir = VirtualminWebApps::Common::create_secure_temp_dir("gatus");
+        my $tmp_tar = "$tmp_dir/gatus.tar.gz";
+        my ($dok) = VirtualminWebApps::Common::download_url($tar_url, $tmp_tar, 300);
+        if ($dok) {
+            VirtualminWebApps::Common::extract_archive($tmp_tar, $app_dir);
+            chmod(0755, $bin_path) if -f $bin_path;
+        }
     }
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
@@ -169,6 +175,18 @@ EOF
     }
 
     return (1, "Gatus Health Dashboard v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_gatus_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "gatus-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "gatus");
+    return 1;
 }
 
 1;

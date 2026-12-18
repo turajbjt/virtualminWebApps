@@ -47,7 +47,7 @@ sub script_lychee_site
 
 sub script_lychee_versions
 {
-    return ( "7.13.0" );
+    return ( "7.13.2", "7.13.0" );
 }
 
 sub script_lychee_release
@@ -127,7 +127,8 @@ sub script_lychee_install
 
     my $filename = "Lychee-$ver.zip";
     my $url = "https://github.com/LycheeOrg/Lychee/releases/download/v$ver/Lychee.zip";
-    my $tmp_file = "/tmp/lychee-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("lychee");
+    my $tmp_file = "$tmp_base/lychee-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;
@@ -166,7 +167,7 @@ sub script_lychee_install
     for my $sub ("storage", "storage/framework", "storage/logs", "bootstrap/cache") {
         my $p = "$target_dir/$sub";
         make_path($p) if !-d $p;
-        chmod(0777, $p);
+        chmod(0770, $p);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);

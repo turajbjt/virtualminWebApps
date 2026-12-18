@@ -12,8 +12,8 @@ This classification includes **10 Applications** ready for 1-click deployment on
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **AbanteCart** | `1.4.1` | `3` | Modular PHP / MariaDB Shopping Cart | [App Readme](../../apps/abantecart/README.md) |
-| **CubeCart** | `6.5.7` | `3` | Full-Featured PHP E-Commerce Platform | [App Readme](../../apps/cubecart/README.md) |
+| **AbanteCart** | `1.4.4` | `3` | Modular PHP / MariaDB Shopping Cart | [App Readme](../../apps/abantecart/README.md) |
+| **CubeCart** | `6.8.7` | `3` | Full-Featured PHP E-Commerce Platform | [App Readme](../../apps/cubecart/README.md) |
 | **FOSSBilling** | `0.6.22` | `3` | BoxBilling Successor, Hosting & Digital Carts | [App Readme](../../apps/fossbilling/README.md) |
 | **LiteCart** | `2.5.5` | `3` | Lightweight High-Speed PHP Cart | [App Readme](../../apps/litecart/README.md) |
 | **OpenCart** | `4.0.2.3` | `3` | PHP / MariaDB + CLI Installer | [App Readme](../../apps/opencart/README.md) |
@@ -30,14 +30,14 @@ This classification includes **10 Applications** ready for 1-click deployment on
 ### AbanteCart
 
 * **Category**: Commerce
-* **Version**: `1.4.1` | **Build**: `3`
+* **Version**: `1.4.4` | **Build**: `3`
 * **Upstream**: [https://www.abantecart.com](https://www.abantecart.com)
 
 
 ### CubeCart
 
 * **Category**: Commerce
-* **Version**: `6.5.7` | **Build**: `3`
+* **Version**: `6.8.7` | **Build**: `3`
 * **Upstream**: [https://www.cubecart.com](https://www.cubecart.com)
 * **Architecture**: Full-featured PHP/MariaDB shopping cart with pre-configured database parameters.
 

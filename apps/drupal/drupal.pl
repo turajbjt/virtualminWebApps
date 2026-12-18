@@ -47,7 +47,7 @@ sub script_drupal_site
 
 sub script_drupal_versions
 {
-    return ( "10.3.5", "10.2.7" );
+    return ( "11.1.5", "10.4.6" );
 }
 
 sub script_drupal_release
@@ -96,6 +96,10 @@ sub script_drupal_check
     if (!$d->{'mysql'}) {
         return "Drupal requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.3", "gd", "xml", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -127,7 +131,8 @@ sub script_drupal_install
 
     my $filename = "drupal-$ver.tar.gz";
     my $url = "https://ftp.drupal.org/files/projects/$filename";
-    my $tmp_file = "/tmp/drupal-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("drupal");
+    my $tmp_file = "$tmp_base/drupal-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -165,7 +170,7 @@ sub script_drupal_install
 \$settings['hash_salt'] = '@{[ join('', map { ('a'..'z','0'..'9')[rand 36] } 1..32) ]}';
 EOF
         close($sfh);
-        chmod(0664, $settings_file);
+        chmod(0640, $settings_file);
     }
 
     # Prepare files directory

@@ -47,7 +47,7 @@ sub script_dolibarr_site
 
 sub script_dolibarr_versions
 {
-    return ( "20.0.2", "19.0.3" );
+    return ( "24.0.4", "20.0.2" );
 }
 
 sub script_dolibarr_release
@@ -131,12 +131,13 @@ sub script_dolibarr_install
     VirtualminWebApps::Common::set_ownership_recursive($docs_dir, $user, $group);
 
     my $url = "https://github.com/Dolibarr/dolibarr/archive/refs/tags/$ver.zip";
-    my $tmp_file = "/tmp/doli-$dom-v$ver.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("dolibarr");
+    my $tmp_file = "$tmp_base/doli-$dom-v$ver.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/doli-extract-$dom";
+    my $tmp_extract = "$tmp_base/doli-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

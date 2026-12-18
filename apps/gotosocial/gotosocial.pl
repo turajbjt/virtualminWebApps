@@ -50,7 +50,7 @@ sub script_gotosocial_site
 
 sub script_gotosocial_versions
 {
-    return ( "0.17.4" );
+    return ( "0.22.6" );
 }
 
 sub script_gotosocial_release
@@ -107,7 +107,7 @@ sub script_gotosocial_files
     my ($d, $ver, $opts) = @_;
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "gotosocial_${ver}_linux_${arch}.tar.gz";
-    my $url = "https://github.com/superseriousbusiness/gotosocial/releases/download/v$ver/$filename";
+    my $url = "https://codeberg.org/superseriousbusiness/gotosocial/releases/download/v$ver/$filename";
 
     return (
         {
@@ -131,9 +131,10 @@ sub script_gotosocial_install
 
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "gotosocial_${ver}_linux_${arch}.tar.gz";
-    my $download_url = "https://github.com/superseriousbusiness/gotosocial/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/gotosocial-$dom-$filename";
-    my $tmp_unpack = "/tmp/gotosocial-$dom-unpack";
+    my $download_url = "https://codeberg.org/superseriousbusiness/gotosocial/releases/download/v$ver/$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("gotosocial");
+    my $tmp_file = "$tmp_base/gotosocial-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/gotosocial-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 180);
     return (0, "Download failed: $err") if !$ok;

@@ -50,7 +50,7 @@ sub script_appwrite_site
 
 sub script_appwrite_versions
 {
-    return ( "1.6.0" );
+    return ( "2.8.1" );
 }
 
 sub script_appwrite_release
@@ -116,12 +116,16 @@ sub script_appwrite_install
     my $app_key = VirtualminWebApps::Common::random_password(32);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/appwrite.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "_APP_KEY=$app_key\n_APP_ENV=production\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'     => $user,
         'APP_DIR'  => $app_dir,
         'DATA_DIR' => $data_dir,
         'PORT'     => $port,
-        'APP_KEY'  => $app_key,
+        'ENV_FILE' => $env_file,
         'VERSION'  => $version,
         'URL'      => "https://$dom",
         'ENGINE'   => $engine,
@@ -145,6 +149,18 @@ sub script_appwrite_install
     }
 
     return (1, "Appwrite v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_appwrite_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "appwrite-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "appwrite");
+    return 1;
 }
 
 1;

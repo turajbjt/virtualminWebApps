@@ -50,7 +50,7 @@ sub script_romm_site
 
 sub script_romm_versions
 {
-    return ( "3.7.2" );
+    return ( "5.5.2" );
 }
 
 sub script_romm_release
@@ -119,6 +119,10 @@ sub script_romm_install
     my $romm_auth_secret = VirtualminWebApps::Common::random_password(32);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/romm.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "ROMM_AUTH_SECRET_KEY=$romm_auth_secret\nROMM_PORT=$port\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'          => $user,
         'APP_DIR'       => $app_dir,
@@ -126,7 +130,7 @@ sub script_romm_install
         'RESOURCES_DIR' => $resources_dir,
         'CONFIG_DIR'    => $config_dir,
         'PORT'          => $port,
-        'AUTH_SECRET'   => $romm_auth_secret,
+        'ENV_FILE'      => $env_file,
         'VERSION'       => $version,
         'URL'           => "https://$dom",
         'ENGINE'        => $engine,
@@ -150,6 +154,18 @@ sub script_romm_install
     }
 
     return (1, "RomM v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_romm_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "romm-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "romm");
+    return 1;
 }
 
 1;

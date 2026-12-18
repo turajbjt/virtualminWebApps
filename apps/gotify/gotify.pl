@@ -50,7 +50,7 @@ sub script_gotify_site
 
 sub script_gotify_versions
 {
-    return ( "3.1.1" );
+    return ( "3.2.0", "3.1.1" );
 }
 
 sub script_gotify_release
@@ -129,7 +129,8 @@ sub script_gotify_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "gotify-linux-$arch.zip";
     my $download_url = "https://github.com/gotify/server/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/gotify-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("gotify");
+    my $tmp_file = "$tmp_base/gotify-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 120);
     return (0, "Download failed: $err") if !$ok;
@@ -174,6 +175,7 @@ EOF
     if (open(my $cfh, ">", $config_path)) {
         print $cfh $conf_content;
         close($cfh);
+        VirtualminWebApps::Common::secure_file_permissions($config_path, 0600);
     }
 
     VirtualminWebApps::Common::set_ownership_recursive($install_dir, $user, $group);

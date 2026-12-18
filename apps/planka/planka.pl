@@ -50,7 +50,7 @@ sub script_planka_site
 
 sub script_planka_versions
 {
-    return ( "1.22.1" );
+    return ( "2.3.1" );
 }
 
 sub script_planka_release
@@ -119,6 +119,11 @@ sub script_planka_install
     my $secret_key = VirtualminWebApps::Common::random_password(32);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/planka.env";
+    my $env_body = "SECRET_KEY=$secret_key\nBASE_URL=https://$dom\nDATABASE_URL=sqlite:///app/data/planka.db\n";
+    VirtualminWebApps::Common::write_file_contents($env_file, $env_body, 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'        => $user,
         'APP_DIR'     => $app_dir,
@@ -126,7 +131,7 @@ sub script_planka_install
         'BACKGROUNDS' => $project_bg,
         'ATTACHMENTS' => $attachments,
         'PORT'        => $port,
-        'SECRET_KEY'  => $secret_key,
+        'ENV_FILE'    => $env_file,
         'VERSION'     => $version,
         'URL'         => "https://$dom",
         'ENGINE'      => $engine,
@@ -150,6 +155,18 @@ sub script_planka_install
     }
 
     return (1, "Planka Kanban Board v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_planka_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "planka-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "planka");
+    return 1;
 }
 
 1;

@@ -50,7 +50,7 @@ sub script_rustdesk_site
 
 sub script_rustdesk_versions
 {
-    return ( "1.1.12" );
+    return ( "1.1.16" );
 }
 
 sub script_rustdesk_release
@@ -103,7 +103,7 @@ sub script_rustdesk_files
 {
     my ($d, $ver, $opts) = @_;
     my $arch = VirtualminWebApps::Common::get_arch();
-    my $zip_arch = ($arch eq 'arm64') ? 'arm64v8' : 'x86_64';
+    my $zip_arch = ($arch eq 'arm64') ? 'arm64v8' : 'amd64';
     my $filename = "rustdesk-server-linux-$zip_arch.zip";
     my $url = "https://github.com/rustdesk/rustdesk-server/releases/download/$ver/$filename";
 
@@ -128,11 +128,12 @@ sub script_rustdesk_install
     make_path($install_dir) if !-d $install_dir;
 
     my $arch = VirtualminWebApps::Common::get_arch();
-    my $zip_arch = ($arch eq 'arm64') ? 'arm64v8' : 'x86_64';
+    my $zip_arch = ($arch eq 'arm64') ? 'arm64v8' : 'amd64';
     my $filename = "rustdesk-server-linux-$zip_arch.zip";
     my $download_url = "https://github.com/rustdesk/rustdesk-server/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/rustdesk-$dom-$filename";
-    my $tmp_unpack = "/tmp/rustdesk-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("rustdesk");
+    my $tmp_file = "$tmp_base/rustdesk-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/rustdesk-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 180);
     return (0, "Download failed: $err") if !$ok;

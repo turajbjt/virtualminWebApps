@@ -47,7 +47,7 @@ sub script_phpmyadmin_site
 
 sub script_phpmyadmin_versions
 {
-    return ( "5.2.1" );
+    return ( "5.2.3", "5.2.2" );
 }
 
 sub script_phpmyadmin_release
@@ -127,8 +127,9 @@ sub script_phpmyadmin_install
 
     my $filename = "phpMyAdmin-$ver-all-languages.tar.gz";
     my $url = "https://files.phpmyadmin.net/phpMyAdmin/$ver/$filename";
-    my $tmp_file = "/tmp/phpmyadmin-$dom-$filename";
-    my $tmp_unpack = "/tmp/phpmyadmin-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("phpmyadmin");
+    my $tmp_file = "$tmp_base/phpmyadmin-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/phpmyadmin-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -163,6 +164,7 @@ sub script_phpmyadmin_install
             if (open(my $wfh, ">", "$target_dir/config.inc.php")) {
                 print $wfh $cfg_content;
                 close($wfh);
+                VirtualminWebApps::Common::secure_file_permissions("$target_dir/config.inc.php", 0600);
             }
         }
     }
@@ -170,7 +172,7 @@ sub script_phpmyadmin_install
     # Ensure tmp directory exists for phpMyAdmin templates cache
     my $tmp_cache = "$target_dir/tmp";
     make_path($tmp_cache) if !-d $tmp_cache;
-    chmod(0777, $tmp_cache);
+    chmod(0770, $tmp_cache);
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);
 

@@ -96,6 +96,10 @@ sub script_passbolt_check
     if (!$d->{'mysql'}) {
         return "Passbolt requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.1", "intl", "mbstring", "pdo_mysql");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -127,8 +131,9 @@ sub script_passbolt_install
 
     my $filename = "passbolt-api-v$ver.tar.gz";
     my $url = "https://github.com/passbolt/passbolt_api/archive/refs/tags/v$ver.tar.gz";
-    my $tmp_file = "/tmp/passbolt-$dom-$filename";
-    my $tmp_unpack = "/tmp/passbolt-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("passbolt");
+    my $tmp_file = "$tmp_base/passbolt-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/passbolt-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;
@@ -153,7 +158,7 @@ sub script_passbolt_install
     # Ensure writable logs and tmp
     for my $sub ("tmp", "logs") {
         if (-d "$target_dir/$sub") {
-            chmod(0777, "$target_dir/$sub");
+            chmod(0770, "$target_dir/$sub");
         }
     }
 

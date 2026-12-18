@@ -143,12 +143,13 @@ sub script_litecart_install
     make_path($target_dir) if !-d $target_dir;
 
     my $download_url = "https://github.com/litecart/litecart/archive/refs/tags/$ver.zip";
-    my $tmp_file = "/tmp/lc-$dom-$ver.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("litecart");
+    my $tmp_file = "$tmp_base/lc-$dom-$ver.zip";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/lc-extract-$dom";
+    my $tmp_extract = "$tmp_base/lc-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

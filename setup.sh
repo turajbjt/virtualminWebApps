@@ -8,7 +8,7 @@
 # Use at your own risk. The authors accept no liability for damages or data loss.
 #
 
-set -e
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APPS_DIR="${SCRIPT_DIR}/apps"
@@ -282,16 +282,17 @@ do_list() {
             name=$(basename "${app_dir}")
             local pl_file="${app_dir}/${name}.pl"
             if [[ -f "${pl_file}" ]]; then
-                # Extract metadata using perl one-liner
+                # Extract metadata safely via @ARGV (no code interpolation)
                 local meta
-                meta=$(perl -e '
-                    require "'"${pl_file}"'";
-                    my $d = main->can("script_'"${name}"'_desc") ? &{"script_'"${name}"'_desc"}() : "Unknown";
-                    my $c = main->can("script_'"${name}"'_category") ? &{"script_'"${name}"'_category"}() : "General";
-                    my @v = main->can("script_'"${name}"'_versions") ? &{"script_'"${name}"'_versions"}() : ("1.0");
-                    my $r = main->can("script_'"${name}"'_release") ? &{"script_'"${name}"'_release"}() : 1;
+                meta=$(perl -I"${LIB_DIR}" -e '
+                    my ($file, $name) = @ARGV;
+                    require $file;
+                    my $d = main->can("script_${name}_desc") ? &{"script_${name}_desc"}() : "Unknown";
+                    my $c = main->can("script_${name}_category") ? &{"script_${name}_category"}() : "General";
+                    my @v = main->can("script_${name}_versions") ? &{"script_${name}_versions"}() : ("1.0");
+                    my $r = main->can("script_${name}_release") ? &{"script_${name}_release"}() : 1;
                     print "$c\t$v[0]\t$r\t$d";
-                ' 2>/dev/null || echo -e "Unknown\tUnknown\t1\tNo metadata")
+                ' -- "${pl_file}" "${name}" 2>/dev/null || echo -e "Unknown\tUnknown\t1\tNo metadata")
 
                 local cat ver build desc
                 cat=$(echo "${meta}" | cut -f1)
@@ -307,7 +308,7 @@ do_list() {
 }
 
 do_search() {
-    local query="$1"
+    local query="${1:-}"
     if [[ -z "${query}" ]]; then
         echo -e "${RED}[ERROR] Please provide a search term. Usage: $0 search <term>${NC}"
         exit 1
@@ -325,14 +326,15 @@ do_search() {
             local pl_file="${app_dir}/${name}.pl"
             if [[ -f "${pl_file}" ]]; then
                 local meta
-                meta=$(perl -e '
-                    require "'"${pl_file}"'";
-                    my $d = main->can("script_'"${name}"'_desc") ? &{"script_'"${name}"'_desc"}() : "Unknown";
-                    my $c = main->can("script_'"${name}"'_category") ? &{"script_'"${name}"'_category"}() : "General";
-                    my @v = main->can("script_'"${name}"'_versions") ? &{"script_'"${name}"'_versions"}() : ("1.0");
-                    my $r = main->can("script_'"${name}"'_release") ? &{"script_'"${name}"'_release"}() : 1;
+                meta=$(perl -I"${LIB_DIR}" -e '
+                    my ($file, $name) = @ARGV;
+                    require $file;
+                    my $d = main->can("script_${name}_desc") ? &{"script_${name}_desc"}() : "Unknown";
+                    my $c = main->can("script_${name}_category") ? &{"script_${name}_category"}() : "General";
+                    my @v = main->can("script_${name}_versions") ? &{"script_${name}_versions"}() : ("1.0");
+                    my $r = main->can("script_${name}_release") ? &{"script_${name}_release"}() : 1;
                     print "$c\t$v[0]\t$r\t$d";
-                ' 2>/dev/null || echo -e "Unknown\tUnknown\t1\tNo metadata")
+                ' -- "${pl_file}" "${name}" 2>/dev/null || echo -e "Unknown\tUnknown\t1\tNo metadata")
 
                 local cat ver build desc
                 cat=$(echo "${meta}" | cut -f1)
@@ -340,7 +342,7 @@ do_search() {
                 build=$(echo "${meta}" | cut -f3)
                 desc=$(echo "${meta}" | cut -f4)
 
-                if echo "${name} ${cat} ${desc}" | grep -qi "${query}"; then
+                if printf '%s %s %s\n' "${name}" "${cat}" "${desc}" | grep -qiF -- "${query}"; then
                     printf "%-18s %-12s %-12s %-8s %-40s\n" "${name}" "${cat}" "${ver}" "${build}" "${desc}"
                     matches=$((matches + 1))
                 fi
@@ -357,9 +359,13 @@ do_search() {
 }
 
 do_info() {
-    local app="$1"
+    local app="${1:-}"
     if [[ -z "${app}" ]]; then
         echo -e "${RED}[ERROR] Please provide an application name. Usage: $0 info <app-name>${NC}"
+        exit 1
+    fi
+    if [[ ! "${app}" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+        echo -e "${RED}[ERROR] Invalid application name '${app}'. Only alphanumeric, hyphen, and underscore characters are allowed.${NC}"
         exit 1
     fi
     local pl_file="${APPS_DIR}/${app}/${app}.pl"
@@ -371,9 +377,9 @@ do_info() {
     print_banner
     echo -e "${CYAN}[*] Application Profile: ${BOLD}${app}${NC}\n"
 
-    perl -e '
-        require "'"${pl_file}"'";
-        my $name = "'"${app}"'";
+    perl -I"${LIB_DIR}" -e '
+        my ($file, $name) = @ARGV;
+        require $file;
         my $desc = main->can("script_${name}_desc") ? &{"script_${name}_desc"}() : "N/A";
         my $cat = main->can("script_${name}_category") ? &{"script_${name}_category"}() : "N/A";
         my $site = main->can("script_${name}_site") ? &{"script_${name}_site"}() : "N/A";
@@ -398,7 +404,7 @@ do_info() {
         print "  Build Rev:    $rel\n";
         print "  Dependencies: $uses_str\n";
         print "  Runtime Mode: $mode_str\n";
-    '
+    ' -- "${pl_file}" "${app}"
 
     local svc_file="${APPS_DIR}/${app}/${app}.service"
     if [[ -f "${svc_file}" ]]; then
@@ -590,23 +596,40 @@ do_doctor() {
 
 do_package() {
     print_banner
-    local version="2.0.0"
+    local version=""
+    if command -v git >/dev/null 2>&1 && [[ -d "${SCRIPT_DIR}/.git" ]]; then
+        version=$(git -C "${SCRIPT_DIR}" describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || true)
+    fi
+    if [[ -z "${version}" && -f "${SCRIPT_DIR}/CHANGELOG.md" ]]; then
+        version=$(grep -m1 -oE '\[[0-9]+\.[0-9]+\.[0-9]+\]' "${SCRIPT_DIR}/CHANGELOG.md" | tr -d '[]' || true)
+    fi
+    version="${version:-2.1.0}"
+
     local pkg_file="${SCRIPT_DIR}/virtualmin-webapps-v${version}.tar.gz"
+    local sha_file="${pkg_file}.sha256"
     echo -e "${CYAN}[*] Creating standalone release package for Virtualmin Web Apps Suite v${version}...${NC}"
 
     # Sync scripts directory first
     sync_scripts_directory >/dev/null 2>&1
 
-    # Create tar.gz excluding git metadata via temp file
-    local tmp_pkg="/tmp/virtualmin-webapps-v${version}-$$.tar.gz"
-    tar --exclude='.git' --exclude='.github' --exclude='*.tar.gz' -czf "${tmp_pkg}" -C "$(dirname "${SCRIPT_DIR}")" "$(basename "${SCRIPT_DIR}")"
+    # Create tar.gz securely via mktemp (prevents /tmp symlink/TOCTOU attacks)
+    local tmp_dir
+    tmp_dir=$(mktemp -d)
+    trap 'rm -rf "${tmp_dir}"' RETURN
+    local tmp_pkg="${tmp_dir}/virtualmin-webapps-v${version}.tar.gz"
+    tar --exclude='.git' --exclude='.github' --exclude='*.tar.gz' --exclude='*.sha256' \
+        -czf "${tmp_pkg}" -C "$(dirname "${SCRIPT_DIR}")" "$(basename "${SCRIPT_DIR}")"
     mv "${tmp_pkg}" "${pkg_file}"
 
     if [[ -f "${pkg_file}" ]]; then
+        if command -v sha256sum >/dev/null 2>&1; then
+            (cd "${SCRIPT_DIR}" && sha256sum "$(basename "${pkg_file}")" > "$(basename "${sha_file}")")
+        fi
         local sz
         sz=$(du -h "${pkg_file}" | cut -f1)
         echo -e "${GREEN}${BOLD}[SUCCESS] Release package created successfully!${NC}"
-        echo -e "  Archive: ${pkg_file} (${sz})"
+        echo -e "  Archive:  ${pkg_file} (${sz})"
+        [[ -f "${sha_file}" ]] && echo -e "  Checksum: ${sha_file}"
         echo -e "  Usage: Extract on any Virtualmin server and run './setup.sh install'"
     else
         echo -e "${RED}[ERROR] Failed to create package.${NC}"
@@ -633,7 +656,7 @@ show_help() {
     echo ""
 }
 
-case "$1" in
+case "${1:-}" in
     install)
         do_install
         ;;
@@ -650,10 +673,10 @@ case "$1" in
         do_list
         ;;
     search)
-        do_search "$2"
+        do_search "${2:-}"
         ;;
     info)
-        do_info "$2"
+        do_info "${2:-}"
         ;;
     test)
         do_test
@@ -668,7 +691,7 @@ case "$1" in
         show_help
         ;;
     *)
-        echo -e "${RED}[ERROR] Unknown command: $1${NC}"
+        echo -e "${RED}[ERROR] Unknown command: ${1:-}${NC}"
         show_help
         exit 1
         ;;

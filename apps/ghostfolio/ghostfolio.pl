@@ -50,7 +50,7 @@ sub script_ghostfolio_site
 
 sub script_ghostfolio_versions
 {
-    return ( "2.133.0" );
+    return ( "3.106.0" );
 }
 
 sub script_ghostfolio_release
@@ -116,12 +116,16 @@ sub script_ghostfolio_install
     my $jwt_secret = VirtualminWebApps::Common::random_password(32);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/ghostfolio.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "PORT=$port\nJWT_SECRET_KEY=$jwt_secret\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'       => $user,
         'APP_DIR'    => $app_dir,
         'DATA_DIR'   => $data_dir,
         'PORT'       => $port,
-        'JWT_SECRET' => $jwt_secret,
+        'ENV_FILE'   => $env_file,
         'VERSION'    => $version,
         'URL'        => "https://$dom",
         'ENGINE'     => $engine,
@@ -145,6 +149,18 @@ sub script_ghostfolio_install
     }
 
     return (1, "Ghostfolio v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_ghostfolio_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "ghostfolio-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "ghostfolio");
+    return 1;
 }
 
 1;

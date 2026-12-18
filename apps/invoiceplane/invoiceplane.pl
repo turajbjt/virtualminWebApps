@@ -127,8 +127,9 @@ sub script_invoiceplane_install
 
     my $filename = "invoiceplane-$ver.zip";
     my $url = "https://github.com/InvoicePlane/InvoicePlane/releases/download/v$ver/v$ver.zip";
-    my $tmp_file = "/tmp/invoiceplane-$dom-$filename";
-    my $tmp_unpack = "/tmp/invoiceplane-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("invoiceplane");
+    my $tmp_file = "$tmp_base/invoiceplane-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/invoiceplane-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -165,6 +166,7 @@ sub script_invoiceplane_install
             if (open(my $out_fh, ">", $conf_file)) {
                 print $out_fh $conf_data;
                 close($out_fh);
+                VirtualminWebApps::Common::secure_file_permissions($conf_file, 0600);
             }
         }
     }

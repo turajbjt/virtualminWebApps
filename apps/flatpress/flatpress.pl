@@ -124,8 +124,9 @@ sub script_flatpress_install
 
     my $filename = "flatpress-$ver.tar.gz";
     my $url = "https://codeload.github.com/flatpressblog/flatpress/tar.gz/refs/tags/$ver";
-    my $tmp_file = "/tmp/flatpress-$dom-$filename";
-    my $tmp_unpack = "/tmp/flatpress-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("flatpress");
+    my $tmp_file = "$tmp_base/flatpress-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/flatpress-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

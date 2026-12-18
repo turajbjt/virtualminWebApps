@@ -182,6 +182,7 @@ sub script_woocommerce_install
                      "--dbpass=" . quotemeta($dbpass) . " " .
                      "--dbhost=" . quotemeta($dbhost) . "'";
     system($cmd_config);
+    VirtualminWebApps::Common::secure_file_permissions("$target_dir/wp-config.php", 0600) if -f "$target_dir/wp-config.php";
 
     # 3. Install WordPress
     my $cmd_install = "su -s /bin/sh $user -c 'cd " . quotemeta($target_dir) . " && " .

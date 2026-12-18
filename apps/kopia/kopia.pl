@@ -50,7 +50,7 @@ sub script_kopia_site
 
 sub script_kopia_versions
 {
-    return ( "0.18.2" );
+    return ( "0.23.1" );
 }
 
 sub script_kopia_release
@@ -120,14 +120,23 @@ sub script_kopia_install
     my $server_pass = VirtualminWebApps::Common::random_password(20);
 
     my $bin_path = "$app_dir/kopia";
-    if (!-x $bin_path && VirtualminWebApps::Common::has_command('curl')) {
-        my $arch = `uname -m` =~ /aarch64|arm64/ ? "linux-arm64" : "linux-x64";
+    if (!-x $bin_path && (VirtualminWebApps::Common::has_command('curl') || VirtualminWebApps::Common::has_command('wget'))) {
+        my $arch = VirtualminWebApps::Common::get_arch() eq 'arm64' ? "linux-arm64" : "linux-x64";
         my $tar_url = "https://github.com/kopia/kopia/releases/download/v$version/kopia-$version-$arch.tar.gz";
-        system("curl -sSL $tar_url | tar -xz --strip-components=1 -C $app_dir 2>/dev/null || true");
-        chmod 0755, $bin_path if -f $bin_path;
+        my $tmp_dir = VirtualminWebApps::Common::create_secure_temp_dir("kopia");
+        my $tmp_tar = "$tmp_dir/kopia.tar.gz";
+        my ($dok) = VirtualminWebApps::Common::download_url($tar_url, $tmp_tar, 300);
+        if ($dok) {
+            VirtualminWebApps::Common::extract_archive($tmp_tar, $app_dir, 1);
+            chmod(0755, $bin_path) if -f $bin_path;
+        }
     }
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/kopia.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "KOPIA_SERVER_USERNAME=$user\nKOPIA_SERVER_PASSWORD=$server_pass\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'        => $user,
         'APP_DIR'     => $app_dir,
@@ -135,7 +144,7 @@ sub script_kopia_install
         'CACHE_DIR'   => $cache_dir,
         'BIN_PATH'    => $bin_path,
         'PORT'        => $port,
-        'SERVER_PASS' => $server_pass,
+        'ENV_FILE'    => $env_file,
         'VERSION'     => $version,
         'ENGINE'      => $engine,
     );
@@ -158,6 +167,18 @@ sub script_kopia_install
     }
 
     return (1, "Kopia Web UI v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_kopia_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "kopia-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "kopia");
+    return 1;
 }
 
 1;

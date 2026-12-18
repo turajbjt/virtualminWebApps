@@ -14,7 +14,7 @@ This classification includes **3 Applications** ready for 1-click deployment on 
 | :--- | :--- | :--- | :--- | :--- |
 | **Passbolt** | `5.18.0` | `3` | Open-Source Team Password & Secret Manager | [App Readme](../../apps/passbolt/README.md) |
 | **PrivateBin** | `2.1.1` | `3` | Zero-Knowledge Encrypted Pastebin (Client-Side AES) | [App Readme](../../apps/privatebin/README.md) |
-| **Vaultwarden** | `1.32.7` | `3` | Rust Daemon + Systemd + SSL Reverse Proxy + WebSockets | [App Readme](../../apps/vaultwarden/README.md) |
+| **Vaultwarden** | `1.37.5` | `3` | Rust Daemon + Systemd + SSL Reverse Proxy + WebSockets | [App Readme](../../apps/vaultwarden/README.md) |
 
 ---
 
@@ -41,7 +41,7 @@ This classification includes **3 Applications** ready for 1-click deployment on 
 ### Vaultwarden
 
 * **Category**: Security
-* **Version**: `1.32.7` | **Build**: `3`
+* **Version**: `1.37.5` | **Build**: `3`
 * **Upstream**: [https://github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
 * **Architecture**: Standalone daemon or rootless container managed by systemd, listening on `127.0.0.1:8000` and reverse-proxied by Apache/Nginx.
 * **Requirements**: SSL/HTTPS enabled on the domain (Bitwarden clients enforce Web Crypto APIs).

@@ -127,8 +127,9 @@ sub script_chamilo_install
 
     my $filename = "chamilo-$ver.zip";
     my $url = "https://github.com/chamilo/chamilo-lms/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/chamilo-$dom-$filename";
-    my $tmp_unpack = "/tmp/chamilo-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("chamilo");
+    my $tmp_file = "$tmp_base/chamilo-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/chamilo-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 600);
     return (0, "Download failed: $err") if !$ok;

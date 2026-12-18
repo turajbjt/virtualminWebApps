@@ -149,12 +149,13 @@ sub script_prestashop_install
 
     my $filename = "prestashop_$ver.zip";
     my $download_url = "https://github.com/PrestaShop/PrestaShop/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/ps-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("prestashop");
+    my $tmp_file = "$tmp_base/ps-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
-    my $tmp_extract = "/tmp/ps-extract-$dom";
+    my $tmp_extract = "$tmp_base/ps-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

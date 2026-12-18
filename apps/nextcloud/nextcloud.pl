@@ -47,7 +47,7 @@ sub script_nextcloud_site
 
 sub script_nextcloud_versions
 {
-    return ( "30.0.6", "29.0.12", "latest" );
+    return ( "35.0.4", "31.0.2", "latest" );
 }
 
 sub script_nextcloud_release
@@ -127,6 +127,10 @@ sub script_nextcloud_check
     if (!$d->{'mysql'}) {
         return "Nextcloud requires MySQL/MariaDB database feature to be enabled for $d->{'dom'}.";
     }
+    if (VirtualminWebApps::Common::has_command('php')) {
+        my ($php_ok, $php_err) = VirtualminWebApps::Common::check_php_version("8.2", "gd", "mbstring", "xml", "zip");
+        return $php_err if !$php_ok;
+    }
 
     return undef;
 }
@@ -165,13 +169,14 @@ sub script_nextcloud_install
     # Download & Extract
     my $filename = ($ver eq 'latest') ? "latest.zip" : "nextcloud-$ver.zip";
     my $download_url = "https://download.nextcloud.com/server/releases/$filename";
-    my $tmp_file = "/tmp/nc-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("nextcloud");
+    my $tmp_file = "$tmp_base/nc-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
 
     # Nextcloud zip extracts into a 'nextcloud/' top-level directory
-    my $tmp_extract = "/tmp/nc-extract-$dom";
+    my $tmp_extract = "$tmp_base/nc-extract-$dom";
     make_path($tmp_extract);
     my ($eok, $eerr) = VirtualminWebApps::Common::extract_archive($tmp_file, $tmp_extract);
     unlink($tmp_file);

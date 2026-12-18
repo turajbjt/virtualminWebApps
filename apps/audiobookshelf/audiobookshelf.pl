@@ -50,7 +50,7 @@ sub script_audiobookshelf_site
 
 sub script_audiobookshelf_versions
 {
-    return ( "2.19.5" );
+    return ( "2.39.0" );
 }
 
 sub script_audiobookshelf_release
@@ -135,7 +135,7 @@ sub script_audiobookshelf_install
                      "-v $podcasts_dir:/podcasts:Z " .
                      "-v $config_dir:/config:Z " .
                      "-v $metadata_dir:/metadata:Z " .
-                     "ghcr.io/advplyr/audiobookshelf:latest";
+                     "ghcr.io/advplyr/audiobookshelf:$ver";
 
     my $service_content = <<"EOF";
 [Unit]

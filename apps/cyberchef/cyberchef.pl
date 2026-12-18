@@ -47,7 +47,7 @@ sub script_cyberchef_site
 
 sub script_cyberchef_versions
 {
-    return ( "11.5.0" );
+    return ( "11.7.0" );
 }
 
 sub script_cyberchef_release
@@ -96,7 +96,7 @@ sub script_cyberchef_files
 {
     my ($d, $ver, $opts) = @_;
     my $filename = "CyberChef_v$ver.zip";
-    my $url = "https://github.com/gchq/CyberChef/releases/download/v$ver/CyberChef_8cd426dd4f40f1423912d5fad91b578a86a65112.zip";
+    my $url = "https://github.com/gchq/CyberChef/releases/download/v$ver/CyberChef_2380912b8dc8bff57db7bee5826f03ce1ea9cbba.zip";
 
     return (
         {
@@ -118,8 +118,9 @@ sub script_cyberchef_install
     make_path($target_dir) if !-d $target_dir;
 
     my $filename = "CyberChef_v$ver.zip";
-    my $url = "https://github.com/gchq/CyberChef/releases/download/v$ver/CyberChef_8cd426dd4f40f1423912d5fad91b578a86a65112.zip";
-    my $tmp_file = "/tmp/cyberchef-$dom-$filename";
+    my $url = "https://github.com/gchq/CyberChef/releases/download/v$ver/CyberChef_2380912b8dc8bff57db7bee5826f03ce1ea9cbba.zip";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("cyberchef");
+    my $tmp_file = "$tmp_base/cyberchef-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

@@ -12,10 +12,10 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Adminer** | `4.8.1` | `3` | Lightweight Database Management Tool (Single-File PHP) | [App Readme](../../apps/adminer/README.md) |
+| **Adminer** | `6.3.3` | `3` | Lightweight Database Management Tool (Single-File PHP) | [App Readme](../../apps/adminer/README.md) |
 | **pgAdmin 4** | `8.14` | `1` | Leading PostgreSQL Management & Query UI (Container Daemon) | [App Readme](../../apps/pgadmin4/README.md) |
-| **phpMyAdmin** | `5.2.1` | `3` | Web-Based MySQL/MariaDB Database Administration | [App Readme](../../apps/phpmyadmin/README.md) |
-| **phpRedisAdmin** | `1.17.2` | `1` | Web GUI for Redis Databases (PHP / Web Root) | [App Readme](../../apps/phpredisadmin/README.md) |
+| **phpMyAdmin** | `5.2.3` | `3` | Web-Based MySQL/MariaDB Database Administration | [App Readme](../../apps/phpmyadmin/README.md) |
+| **phpRedisAdmin** | `1.29.0` | `1` | Web GUI for Redis Databases (PHP / Web Root) | [App Readme](../../apps/phpredisadmin/README.md) |
 
 ---
 
@@ -24,7 +24,7 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 ### Adminer
 
 * **Category**: Database
-* **Version**: `4.8.1` | **Build**: `3`
+* **Version**: `6.3.3` | **Build**: `3`
 * **Upstream**: [https://www.adminer.org](https://www.adminer.org)
 * **Architecture**: Ultra-lightweight, single-file database management tool with support for MySQL, MariaDB, PostgreSQL, SQLite, and superior performance.
 * **Database**: Direct connection to Virtualmin database engines.
@@ -42,7 +42,7 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 ### phpMyAdmin
 
 * **Category**: Database
-* **Version**: `5.2.1` | **Build**: `3`
+* **Version**: `5.2.3` | **Build**: `3`
 * **Upstream**: [https://www.phpmyadmin.net](https://www.phpmyadmin.net)
 * **Architecture**: The premier web-based MySQL/MariaDB management tool. Auto-generates a unique 32-character Blowfish encryption secret and isolated cache directory.
 * **Database**: MariaDB / MySQL.
@@ -51,7 +51,7 @@ This classification includes **4 Applications** ready for 1-click deployment on 
 ### phpRedisAdmin
 
 * **Category**: Database
-* **Version**: `1.17.2` | **Build**: `1`
+* **Version**: `1.29.0` | **Build**: `1`
 * **Upstream**: [https://github.com/erikdubbelboer/phpRedisAdmin](https://github.com/erikdubbelboer/phpRedisAdmin)
 * **Architecture**: Lightweight web GUI to inspect, search, and manage keys, hashes, and queues across local or remote Redis databases.
 * **Database**: Redis.

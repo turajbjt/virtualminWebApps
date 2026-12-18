@@ -119,6 +119,10 @@ sub script_photoprism_install
     my $admin_pass = VirtualminWebApps::Common::random_password(16);
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/photoprism.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "PHOTOPRISM_ADMIN_PASSWORD=$admin_pass\nPHOTOPRISM_SITE_URL=https://$dom\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'          => $user,
         'APP_DIR'       => $app_dir,
@@ -126,7 +130,7 @@ sub script_photoprism_install
         'ORIGINALS_DIR' => $originals_dir,
         'IMPORT_DIR'    => $import_dir,
         'PORT'          => $port,
-        'ADMIN_PASS'    => $admin_pass,
+        'ENV_FILE'      => $env_file,
         'VERSION'       => $version,
         'URL'           => "https://$dom",
         'ENGINE'        => $engine,
@@ -150,6 +154,18 @@ sub script_photoprism_install
     }
 
     return (1, "PhotoPrism successfully installed and reverse proxied on port $port. Admin password generated.");
+}
+
+
+sub script_photoprism_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "photoprism-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "photoprism");
+    return 1;
 }
 
 1;

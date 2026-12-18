@@ -50,7 +50,7 @@ sub script_archivebox_site
 
 sub script_archivebox_versions
 {
-    return ( "0.7.2" );
+    return ( "0.9.77" );
 }
 
 sub script_archivebox_release
@@ -147,6 +147,18 @@ sub script_archivebox_install
     }
 
     return (1, "ArchiveBox v$version successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_archivebox_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "archivebox-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "archivebox");
+    return 1;
 }
 
 1;

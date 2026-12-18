@@ -50,7 +50,7 @@ sub script_stirling_pdf_site
 
 sub script_stirling_pdf_versions
 {
-    return ( "0.44.0" );
+    return ( "3.6.2" );
 }
 
 sub script_stirling_pdf_release
@@ -134,7 +134,7 @@ sub script_stirling_pdf_install
                      "-v $logs_dir:/logs:Z " .
                      "-v $custom_dir:/customFiles:Z " .
                      "-e SECURITY_ENABLELOGIN=false " .
-                     "docker.io/frooodle/s-pdf:latest";
+                     "docker.stirlingpdf.com/stirlingtools/stirling-pdf:$ver";
 
     my $service_content = <<"EOF";
 [Unit]

@@ -119,13 +119,18 @@ sub script_minio_install
     my $root_pass = VirtualminWebApps::Common::random_password(24);
 
     my $bin_path = "$app_dir/minio";
-    if (!-x $bin_path && VirtualminWebApps::Common::has_command('curl')) {
-        my $arch = `uname -m` =~ /aarch64|arm64/ ? "arm64" : "amd64";
+    if (!-x $bin_path && (VirtualminWebApps::Common::has_command('curl') || VirtualminWebApps::Common::has_command('wget'))) {
+        my $arch = VirtualminWebApps::Common::get_arch() eq 'arm64' ? "arm64" : "amd64";
         my $url = "https://dl.min.io/server/minio/release/linux-$arch/minio";
-        system("curl -sSL -o $bin_path $url && chmod 0755 $bin_path");
+        my ($dok) = VirtualminWebApps::Common::download_url($url, $bin_path, 300);
+        chmod(0755, $bin_path) if $dok && -f $bin_path;
     }
 
     my $console_port = $port + 1;
+    my $env_file = "$app_dir/minio.env";
+    VirtualminWebApps::Common::write_file_contents($env_file, "MINIO_ROOT_USER=$root_user\nMINIO_ROOT_PASSWORD=$root_pass\n", 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'         => $user,
         'APP_DIR'      => $app_dir,
@@ -133,8 +138,7 @@ sub script_minio_install
         'BIN_PATH'     => $bin_path,
         'PORT'         => $port,
         'CONSOLE_PORT' => $console_port,
-        'ROOT_USER'    => $root_user,
-        'ROOT_PASS'    => $root_pass,
+        'ENV_FILE'     => $env_file,
     );
 
     my $real_file = eval { abs_path(__FILE__) } || __FILE__;
@@ -155,6 +159,18 @@ sub script_minio_install
     }
 
     return (1, "MinIO Object Storage successfully installed and reverse proxied on port $port. Root user: $root_user.");
+}
+
+
+sub script_minio_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "minio-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "minio");
+    return 1;
 }
 
 1;

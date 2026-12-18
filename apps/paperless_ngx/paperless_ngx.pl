@@ -50,7 +50,7 @@ sub script_paperless_ngx_site
 
 sub script_paperless_ngx_versions
 {
-    return ( "3.5.0" );
+    return ( "3.6.2" );
 }
 
 sub script_paperless_ngx_release
@@ -184,7 +184,7 @@ EOF
                      "-v $consume_dir:/usr/src/paperless/consume:Z " .
                      "-v $export_dir:/usr/src/paperless/export:Z " .
                      "--env-file $env_file " .
-                     "ghcr.io/paperless-ngx/paperless-ngx:latest";
+                     "ghcr.io/paperless-ngx/paperless-ngx:$ver";
 
     my $unit_content = <<"EOF";
 [Unit]

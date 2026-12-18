@@ -47,7 +47,7 @@ sub script_freshrss_site
 
 sub script_freshrss_versions
 {
-    return ( "1.24.3" );
+    return ( "1.31.0", "1.24.3" );
 }
 
 sub script_freshrss_release
@@ -124,8 +124,9 @@ sub script_freshrss_install
 
     my $filename = "FreshRSS-$ver.tar.gz";
     my $url = "https://github.com/FreshRSS/FreshRSS/archive/refs/tags/$ver.tar.gz";
-    my $tmp_file = "/tmp/freshrss-$dom-$filename";
-    my $tmp_unpack = "/tmp/freshrss-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("freshrss");
+    my $tmp_file = "$tmp_base/freshrss-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/freshrss-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;
@@ -148,7 +149,7 @@ sub script_freshrss_install
     # Ensure writable data directory
     my $data_dir = "$target_dir/data";
     make_path($data_dir) if !-d $data_dir;
-    chmod(0777, $data_dir);
+    chmod(0770, $data_dir);
 
     VirtualminWebApps::Common::set_ownership_recursive($target_dir, $user, $group);
 

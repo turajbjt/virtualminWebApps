@@ -50,7 +50,7 @@ sub script_pocketbase_site
 
 sub script_pocketbase_versions
 {
-    return ( "0.25.9" );
+    return ( "0.40.6", "0.25.9" );
 }
 
 sub script_pocketbase_release
@@ -129,7 +129,8 @@ sub script_pocketbase_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "pocketbase_${ver}_linux_${arch}.zip";
     my $download_url = "https://github.com/pocketbase/pocketbase/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/pocketbase-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("pocketbase");
+    my $tmp_file = "$tmp_base/pocketbase-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 120);
     return (0, "Download failed: $err") if !$ok;

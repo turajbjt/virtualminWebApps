@@ -130,8 +130,9 @@ sub script_woodpecker_install
     my $arch = VirtualminWebApps::Common::get_arch();
     my $filename = "woodpecker-server_linux_${arch}.tar.gz";
     my $download_url = "https://github.com/woodpecker-ci/woodpecker/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/woodpecker-$dom-$filename";
-    my $tmp_unpack = "/tmp/woodpecker-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("woodpecker");
+    my $tmp_file = "$tmp_base/woodpecker-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/woodpecker-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 180);
     return (0, "Download failed: $err") if !$ok;

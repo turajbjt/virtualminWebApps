@@ -50,7 +50,7 @@ sub script_directus_site
 
 sub script_directus_versions
 {
-    return ( "11.1.1" );
+    return ( "12.7.0" );
 }
 
 sub script_directus_release
@@ -121,6 +121,11 @@ sub script_directus_install
     my $admin_email = "admin\@$dom";
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
+    my $env_file = "$app_dir/directus.env";
+    my $env_body = "KEY=$secret\nSECRET=$secret\nADMIN_EMAIL=$admin_email\nADMIN_PASSWORD=$admin_pass\nPUBLIC_URL=https://$dom\nDB_CLIENT=sqlite3\nDB_FILENAME=/directus/data/data.db\n";
+    VirtualminWebApps::Common::write_file_contents($env_file, $env_body, 0600);
+    VirtualminWebApps::Common::set_domain_ownership($d, $app_dir);
+
     my %subs = (
         'USER'           => $user,
         'APP_DIR'        => $app_dir,
@@ -128,9 +133,7 @@ sub script_directus_install
         'UPLOADS_DIR'    => $uploads_dir,
         'EXTENSIONS_DIR' => $extensions_dir,
         'PORT'           => $port,
-        'SECRET'         => $secret,
-        'ADMIN_EMAIL'    => $admin_email,
-        'ADMIN_PASS'     => $admin_pass,
+        'ENV_FILE'       => $env_file,
         'VERSION'        => $version,
         'URL'            => "https://$dom",
         'ENGINE'         => $engine,
@@ -154,6 +157,18 @@ sub script_directus_install
     }
 
     return (1, "Directus v$version successfully installed and reverse proxied on port $port. Admin: $admin_email.");
+}
+
+
+sub script_directus_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "directus-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "directus");
+    return 1;
 }
 
 1;

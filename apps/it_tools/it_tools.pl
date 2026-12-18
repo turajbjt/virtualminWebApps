@@ -119,8 +119,9 @@ sub script_it_tools_install
 
     my $filename = "it-tools-$ver-7ca5933.zip";
     my $url = "https://github.com/CorentinTh/it-tools/releases/download/v$ver-7ca5933/$filename";
-    my $tmp_file = "/tmp/it-tools-$dom-$filename";
-    my $tmp_unpack = "/tmp/it-tools-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("it_tools");
+    my $tmp_file = "$tmp_base/it-tools-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/it-tools-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

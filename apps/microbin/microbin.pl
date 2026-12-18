@@ -131,7 +131,8 @@ sub script_microbin_install
     my $target_triple = ($arch eq 'arm64') ? 'aarch64-unknown-linux-musl' : 'x86_64-unknown-linux-musl';
     my $filename = "microbin-v$ver-$target_triple.tar.gz";
     my $download_url = "https://github.com/szabodanika/microbin/releases/download/v$ver/$filename";
-    my $tmp_file = "/tmp/mb-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("microbin");
+    my $tmp_file = "$tmp_base/mb-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($download_url, $tmp_file, 120);
     return (0, "Download failed: $err") if !$ok;

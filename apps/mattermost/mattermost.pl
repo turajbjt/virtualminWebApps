@@ -142,8 +142,9 @@ sub script_mattermost_install
     my $bin_arch = ($arch eq "aarch64" || $arch eq "arm64") ? "arm64" : "amd64";
     my $filename = "mattermost-team-${ver}-linux-${bin_arch}.tar.gz";
     my $url = "https://releases.mattermost.com/${ver}/$filename";
-    my $tmp_file = "/tmp/mattermost-$dom-$filename";
-    my $tmp_unpack = "/tmp/mattermost-$dom-unpack";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("mattermost");
+    my $tmp_file = "$tmp_base/mattermost-$dom-$filename";
+    my $tmp_unpack = "$tmp_base/mattermost-$dom-unpack";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 900);
     return (0, "Download failed: $err") if !$ok;

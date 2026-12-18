@@ -127,7 +127,8 @@ sub script_joomla_install
 
     my $filename = "Joomla_$ver-Stable-Full_Package.zip";
     my $url = "https://github.com/joomla/joomla-cms/releases/download/$ver/$filename";
-    my $tmp_file = "/tmp/joomla-$dom-$filename";
+    my $tmp_base = VirtualminWebApps::Common::create_secure_temp_dir("joomla");
+    my $tmp_file = "$tmp_base/joomla-$dom-$filename";
 
     my ($ok, $err) = VirtualminWebApps::Common::download_url($url, $tmp_file, 300);
     return (0, "Download failed: $err") if !$ok;

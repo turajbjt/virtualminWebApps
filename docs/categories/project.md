@@ -12,11 +12,11 @@ This classification includes **5 Applications** ready for 1-click deployment on 
 
 | Application | App Version | Build | Architecture / Type | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Kanboard** | `1.2.40` | `3` | Minimalist Visual Kanban Project Management | [App Readme](../../apps/kanboard/README.md) |
+| **Kanboard** | `1.2.59` | `3` | Minimalist Visual Kanban Project Management | [App Readme](../../apps/kanboard/README.md) |
 | **Leantime** | `3.4.6` | `3` | Strategic & Agile Project Management (Kanban, Milestones) | [App Readme](../../apps/leantime/README.md) |
 | **MantisBT** | `2.28.4` | `3` | Web-Based Issue & Bug Tracking System (PHP / MariaDB) | [App Readme](../../apps/mantisbt/README.md) |
-| **Planka** | `1.22.1` | `1` | Realtime Collaborative Kanban Board (Container + Systemd) | [App Readme](../../apps/planka/README.md) |
-| **Vikunja** | `2.8.0` | `3` | To-Do & Task Management + Kanban/Gantt (Go Binary + Systemd) | [App Readme](../../apps/vikunja/README.md) |
+| **Planka** | `2.3.1` | `1` | Realtime Collaborative Kanban Board (Container + Systemd) | [App Readme](../../apps/planka/README.md) |
+| **Vikunja** | `2.9.1` | `3` | To-Do & Task Management + Kanban/Gantt (Go Binary + Systemd) | [App Readme](../../apps/vikunja/README.md) |
 
 ---
 
@@ -25,7 +25,7 @@ This classification includes **5 Applications** ready for 1-click deployment on 
 ### Kanboard
 
 * **Category**: Project
-* **Version**: `1.2.40` | **Build**: `3`
+* **Version**: `1.2.59` | **Build**: `3`
 * **Upstream**: [https://kanboard.org](https://kanboard.org)
 * **Architecture**: Minimalist visual Kanban board project management tool. Uses zero-configuration SQLite backend by default or optional MariaDB.
 * **Database**: SQLite / MariaDB.
@@ -52,7 +52,7 @@ This classification includes **5 Applications** ready for 1-click deployment on 
 ### Planka
 
 * **Category**: Project
-* **Version**: `1.22.1` | **Build**: `1`
+* **Version**: `2.3.1` | **Build**: `1`
 * **Upstream**: [https://planka.app](https://planka.app)
 * **Architecture**: Real-time collaborative kanban board for agile project and task management with cards, checklists, labels, and attachments. Supervised by systemd and reverse-proxied with WebSockets.
 * **Database**: Embedded SQLite.
@@ -61,7 +61,7 @@ This classification includes **5 Applications** ready for 1-click deployment on 
 ### Vikunja
 
 * **Category**: Project
-* **Version**: `2.8.0` | **Build**: `3`
+* **Version**: `2.9.1` | **Build**: `3`
 * **Upstream**: [https://vikunja.io](https://vikunja.io)
 * **Architecture**: Modern, self-hostable to-do list and task management system built in Go with an embedded web frontend, managed by systemd and reverse-proxied with SSL.
 * **Database**: Embedded SQLite (or MariaDB).

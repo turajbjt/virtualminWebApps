@@ -132,10 +132,11 @@ EOF
     chmod 0600, $config_file;
 
     my $bin_path = "$app_dir/conduit";
-    if (!-x $bin_path && VirtualminWebApps::Common::has_command('curl')) {
-        my $arch = `uname -m` =~ /aarch64|arm64/ ? "aarch64-unknown-linux-musl" : "x86_64-unknown-linux-musl";
+    if (!-x $bin_path && (VirtualminWebApps::Common::has_command('curl') || VirtualminWebApps::Common::has_command('wget'))) {
+        my $arch = VirtualminWebApps::Common::get_arch() eq 'arm64' ? "aarch64-unknown-linux-musl" : "x86_64-unknown-linux-musl";
         my $url = "https://gitlab.com/famedly/conduit/-/jobs/artifacts/v$version/raw/target/$arch/release/conduit?job=build";
-        system("curl -sSL -o $bin_path '$url' && chmod 0755 $bin_path 2>/dev/null || true");
+        my ($dok) = VirtualminWebApps::Common::download_url($url, $bin_path, 300);
+        chmod(0755, $bin_path) if $dok && -f $bin_path;
     }
 
     my $engine = VirtualminWebApps::Common::has_command('podman') ? 'podman' : 'docker';
@@ -168,6 +169,18 @@ EOF
     }
 
     return (1, "Conduit Matrix server successfully installed and reverse proxied on port $port.");
+}
+
+
+sub script_conduit_uninstall
+{
+    my ($d, $ver, $opts) = @_;
+    my $dom = $d->{'dom'};
+    my $service_name = "conduit-$dom";
+
+    VirtualminWebApps::SystemdHelper::remove_service_unit($service_name);
+    VirtualminWebApps::ProxyHelper::remove_reverse_proxy($d, "conduit");
+    return 1;
 }
 
 1;
